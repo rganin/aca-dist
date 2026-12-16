@@ -14,6 +14,13 @@ verifies `SHA256SUMS`, installs `aca` and `acad` into `~/.aca/bin`, adds that
 directory to your shell `PATH`, and stops any running `acad` so the next client
 starts the new daemon.
 
+Once installed, update from the client itself:
+
+```bash
+aca upgrade                  # latest release
+aca upgrade --version 0.1.0  # pin a specific version
+```
+
 Pin a specific version:
 
 ```bash
