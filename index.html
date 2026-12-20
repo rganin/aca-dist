@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACA — Another Coding Agent</title>
+  <meta name="description" content="ACA is a coding agent that plans its work as a task network, cites its evidence, and runs in a real daemon. Persistent sessions, sandboxed tools, MCP, Copilot and headless JSON.">
+  <meta name="theme-color" content="#070a08">
+  <meta property="og:title" content="ACA — Another Coding Agent">
+  <meta property="og:description" content="Plans its work. Shows its receipts. The coding agent with an HTN core and an evidence ledger.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rganin.github.io/aca-dist/">
+  <link rel="canonical" href="https://rganin.github.io/aca-dist/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="ACA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">ACA</span>
+        <span class="brand-sub">Another Coding Agent</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#htn">HTN</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-small" href="#install">Install</a>
+      </div>
+    </div>
+  </header>
+
+  <aside class="side-rail" aria-label="Page sections">
+    <a href="#top" data-rail="top"><span>Intro</span></a>
+    <a href="#htn" data-rail="htn"><span>HTN</span></a>
+    <a href="#ledger" data-rail="ledger"><span>Ledger</span></a>
+    <a href="#features" data-rail="features"><span>Features</span></a>
+    <a href="#install" data-rail="install"><span>Install</span></a>
+  </aside>
+
+  <main>
+    <!-- ================================================================== -->
+    <!-- HERO                                                               -->
+    <!-- ================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-grid" data-parallax="0.08"></div>
+        <div class="hero-glow glow-a"></div>
+        <div class="hero-glow glow-b"></div>
+        <div class="hero-ring" data-parallax="-0.06"></div>
+        <div class="hero-watermark" data-parallax="0.14">ACA</div>
+      </div>
+
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="eyebrow-pill reveal">
+              <span class="pulse-dot"></span>
+              <span>Another Coding Agent</span>
+              <span class="pill-divider">/</span>
+              <span>v0.2.2 · macOS builds</span>
+            </div>
+            <h1 class="reveal" style="--d:.06s">Plans its work.<br><span class="hl">Shows its receipts.</span></h1>
+            <p class="hero-lede reveal" style="--d:.12s">
+              ACA turns every request into a guarded task network, cites the evidence behind every claim, and keeps running inside a real daemon — not a chat window.
+            </p>
+
+            <div class="hero-actions reveal" style="--d:.18s">
+              <button class="install-bar copy-target" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+                <span class="install-prompt" aria-hidden="true">$</span>
+                <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+                <span class="copy-label">Copy</span>
+              </button>
+              <a class="text-link" href="#htn">See how it thinks <span class="arrow-down" aria-hidden="true">↓</span></a>
+            </div>
+            <p class="hero-note reveal" style="--d:.22s">Installs <code>aca</code> + <code>acad</code> to <code>~/.aca/bin</code> · update with <code>aca upgrade</code></p>
+          </div>
+
+          <div class="hero-visual reveal" style="--d:.14s">
+            <div class="float-chip chip-a" aria-hidden="true">
+              <span class="chip-dot"></span> VERDICT: CONFIRMED
+            </div>
+            <div class="float-chip chip-b" aria-hidden="true">
+              <span class="chip-key">[E1]</span> quote verified
+            </div>
+
+            <div class="terminal-window hero-terminal" aria-label="ACA TUI preview">
+              <div class="terminal-top">
+                <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="term-title">aca — ~/payments-api</div>
+                <div class="term-status"><span class="pulse-dot"></span> acad · local</div>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-main">
+                  <div class="term-line term-prompt" style="--i:0"><span class="prompt-sign">›</span> fix the flaky retry test<span class="caret" aria-hidden="true"></span></div>
+                  <div class="term-line term-meta" style="--i:1"><span class="term-key">HTN</span> <span>bug-fix</span> <span class="term-dim">· 4 tasks</span></div>
+                  <div class="term-line term-task" style="--i:2"><span class="tick">✓</span> <span class="task-name">investigate</span> <span class="term-dim">read src/retry.ts, config.ts</span></div>
+                  <div class="term-line term-task" style="--i:3"><span class="tick">✓</span> <span class="task-name">verify</span> <span class="term-dim">missing backoff cap · CONFIRMED</span></div>
+                  <div class="term-line term-task running" style="--i:4"><span class="tick">◆</span> <span class="task-name">synthesize</span> <span class="term-dim">patch + tests</span></div>
+                  <div class="term-line term-task" style="--i:5"><span class="tick">✓</span> <span class="task-name">done</span> <span class="term-dim">cargo test · 34 passed</span></div>
+                  <div class="term-line term-answer" style="--i:6">The retry loop ignored the configured backoff. Patch uses exponential backoff with jitter.<sup class="cite-inline">[E1]</sup></div>
+                </div>
+                <aside class="terminal-ledger" aria-label="Evidence ledger preview">
+                  <div class="ledger-label"><span class="pulse-dot"></span> EVIDENCE LEDGER</div>
+                  <div class="term-line term-entry" style="--i:2">
+                    <span class="eid">E1</span>
+                    <div><strong>fs.read</strong><span>retry.ts:42</span><code>retry(attempt, 1000)</code></div>
+                  </div>
+                  <div class="term-line term-entry" style="--i:3">
+                    <span class="eid">E2</span>
+                    <div><strong>shell</strong><span>test output</span><code>expected 429 · got 500</code></div>
+                  </div>
+                  <div class="term-line term-entry" style="--i:5">
+                    <span class="eid">E3</span>
+                    <div><strong>fs.edit</strong><span>retry.ts</span><code>+ backoff + jitter</code></div>
+                  </div>
+                  <div class="ledger-foot term-line" style="--i:6"><span class="ok">3 cited</span> <span class="dim">·</span> <span>verbatim</span></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-meta reveal" style="--d:.26s">
+          <span>Persistent daemon</span>
+          <span>HTN + evidence ledger</span>
+          <span>Sandboxed tools</span>
+          <span>MCP + subagents</span>
+          <span>Copilot · OpenCode · LM Studio</span>
+          <span>Headless JSON</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 01 / HTN                                                           -->
+    <!-- ================================================================== -->
+    <section class="showcase htn-section" id="htn" data-section="htn">
+      <div class="parallax-ghost" data-parallax="0.16" aria-hidden="true">01</div>
+      <div class="section-glow glow-htn" data-parallax="-0.08" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-num">01</span> HTN CORE</div>
+          <h2>A plan you can <em>actually inspect.</em></h2>
+          <p>
+            Every turn becomes a task network. A planner picks a validated method, work runs in dependency order, and only a dedicated synthesis task writes the answer. Failure rolls back and replans — it never silently drifts.
+          </p>
+          <div class="tag-row">
+            <span>replayable</span>
+            <span>guarded transitions</span>
+            <span>work / verify / synthesize</span>
+            <span>delegate &amp; ask</span>
+          </div>
+        </header>
+
+        <div class="showcase-panel htn-panel reveal" data-anim="htn" data-autoplay="3000">
+          <div class="panel-top">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="panel-title">HTN CORE</span>
+            <span class="panel-sub">/ root · “fix the flaky retry test”</span>
+            <div class="panel-controls">
+              <span class="panel-pill">method: bug-fix</span>
+              <button class="anim-toggle" type="button" data-anim-toggle aria-label="Pause animation">Pause</button>
+            </div>
+          </div>
+
+          <div class="showcase-body htn-body">
+            <div class="htn-diagram" data-htn-diagram>
+              <div class="htn-node htn-goal" data-node="goal">
+                <span class="node-kicker">USER GOAL</span>
+                <span class="node-title">“fix the flaky retry test”</span>
+              </div>
+
+              <div class="htn-connector v" data-edge="goal-plan" aria-hidden="true"><i></i></div>
+
+              <div class="htn-node htn-planner" data-node="plan">
+                <div class="node-row">
+                  <div>
+                    <span class="node-kicker">PLANNER</span>
+                    <span class="node-title">method <code>bug-fix</code> · slots filled</span>
+                  </div>
+                  <span class="plan-alt">fast path: direct</span>
+                </div>
+                <span class="node-meta">validate → bounded repair → static fallback</span>
+              </div>
+
+              <div class="htn-connector v" data-edge="plan-network" aria-hidden="true"><i></i></div>
+
+              <div class="htn-network" data-node="network">
+                <div class="network-root">
+                  <span>ROOT</span>
+                  <span>compound task · dependency-ordered</span>
+                  <span class="root-meta">depth-first scheduler</span>
+                </div>
+
+                <div class="network-tasks">
+                  <div class="htn-task task-work" data-node="investigate">
+                    <div class="task-head">
+                      <span class="task-kind kind-work">work</span>
+                      <span class="task-name">Investigate</span>
+                    </div>
+                    <p>read · search · run tools</p>
+                    <div class="task-foot">
+                      <span class="e-chip">→ E1</span>
+                      <span class="e-chip">→ E2</span>
+                    </div>
+                  </div>
+
+                  <div class="htn-edge h" data-edge="investigate-verify" aria-hidden="true"><i></i></div>
+
+                  <div class="htn-task task-verify" data-node="verify">
+                    <div class="task-head">
+                      <span class="task-kind kind-verify">verify</span>
+                      <span class="task-name">Verify</span>
+                    </div>
+                    <p>try to falsify · submit_verdict</p>
+                    <div class="task-foot">
+                      <span class="badge-confirm">CONFIRMED</span>
+                      <span class="badge-unresolved">UNRESOLVED → retry</span>
+                    </div>
+                  </div>
+
+                  <div class="htn-edge h" data-edge="verify-synthesize" aria-hidden="true"><i></i></div>
+
+                  <div class="htn-task task-synth" data-node="synthesize">
+                    <div class="task-head">
+                      <span class="task-kind kind-synth">synthesize</span>
+                      <span class="task-name">Synthesize</span>
+                    </div>
+                    <p>only task allowed to answer</p>
+                    <div class="task-foot">
+                      <span class="e-chip">cites E1 E2</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="network-branches">
+                  <span class="branch-chip" data-node="delegate"><strong>⇢ Delegate</strong> isolated worker</span>
+                  <span class="branch-chip" data-node="ask"><strong>? Ask</strong> human question</span>
+                  <span class="branch-chip branch-warn" data-node="recover"><strong>↺ Recover</strong> rollback · bounded replan</span>
+                </div>
+              </div>
+
+              <div class="htn-guardrail" data-node="guards">
+                <span class="guard-label">GUARDED TRANSITIONS</span>
+                <span class="guard-pill">schema</span>
+                <span class="guard-pill">budget</span>
+                <span class="guard-pill">permission</span>
+                <span class="guard-pill">depth / loop</span>
+                <span class="guard-pill">postconditions</span>
+              </div>
+
+              <div class="htn-connector v" data-edge="network-answer" aria-hidden="true"><i></i></div>
+
+              <div class="htn-node htn-answer" data-node="answer">
+                <div>
+                  <span class="node-kicker">ASSISTANT REPLY</span>
+                  <span class="node-title">One clean answer</span>
+                </div>
+                <span class="verdict-badge">verification: CONFIRMED</span>
+              </div>
+            </div>
+
+            <ol class="step-rail" data-step-rail aria-label="HTN workflow steps">
+              <li>
+                <button class="step-btn" type="button" data-step="0">
+                  <span class="step-index">01</span>
+                  <span class="step-copy"><strong>Goal</strong><span>A turn arrives as one root task — no drifting ReAct loop.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="1">
+                  <span class="step-index">02</span>
+                  <span class="step-copy"><strong>Plan</strong><span>A method template is filled and validated. Bad plans are repaired; a deterministic fallback always exists.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="2">
+                  <span class="step-index">03</span>
+                  <span class="step-copy"><strong>Schedule</strong><span>Tasks run in dependency order. <code>delegate</code> uses an isolated worker; <code>ask</code> waits for a human.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="3">
+                  <span class="step-index">04</span>
+                  <span class="step-copy"><strong>Guard</strong><span>Every transition passes schema, budget, permission, loop/depth and postcondition checks before it is journaled.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="4">
+                  <span class="step-index">05</span>
+                  <span class="step-copy"><strong>Verify</strong><span>The verify task tries to falsify the finding and must submit a verdict backed by new, cited evidence.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="5">
+                  <span class="step-index">06</span>
+                  <span class="step-copy"><strong>Recover</strong><span>Failed work restores its workspace snapshot. <code>UNRESOLVED</code> triggers a repair retry; stuck branches replan.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="6">
+                  <span class="step-index">07</span>
+                  <span class="step-copy"><strong>Answer</strong><span>Only synthesis emits the reply. The runtime appends the verification status — the model can’t drop it.</span></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 02 / LEDGER                                                        -->
+    <!-- ================================================================== -->
+    <section class="showcase ledger-section" id="ledger" data-section="ledger">
+      <div class="parallax-ghost ghost-left" data-parallax="0.14" aria-hidden="true">02</div>
+      <div class="section-glow glow-ledger" data-parallax="0.07" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-num">02</span> EVIDENCE LEDGER</div>
+          <h2>Answers with <em>receipts.</em></h2>
+          <p>
+            Every tool result gets a stable ID and a place in an append-only ledger. Claims cite entries by ID and verbatim quote. Change a file and old evidence is marked superseded; context stays bounded while the proof stays intact.
+          </p>
+          <div class="tag-row">
+            <span>append-only</span>
+            <span>verbatim quotes</span>
+            <span>supersession-aware</span>
+            <span>bounded context view</span>
+          </div>
+        </header>
+
+        <div class="showcase-panel ledger-panel reveal" data-anim="ledger" data-autoplay="3800">
+          <div class="panel-top">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="panel-title">EVIDENCE LEDGER</span>
+            <span class="panel-sub">/ append-only · quote-checked</span>
+            <div class="panel-controls">
+              <span class="panel-pill" data-ledger-count>E1–E3</span>
+              <button class="anim-toggle" type="button" data-anim-toggle aria-label="Pause animation">Pause</button>
+            </div>
+          </div>
+
+          <div class="showcase-body ledger-body">
+            <div class="ledger-stage" data-ledger-stage>
+              <div class="ledger-entries">
+                <div class="entry" data-entry="e1">
+                  <div class="entry-head">
+                    <span class="eid">E1</span>
+                    <span class="tool-tag">fs.read</span>
+                    <span class="entry-path">config.ts</span>
+                    <span class="entry-state state-base">verbatim · snapshot a91c</span>
+                  </div>
+                  <blockquote>“backoffMs: 250,”</blockquote>
+                </div>
+
+                <div class="entry" data-entry="e2">
+                  <div class="entry-head">
+                    <span class="eid">E2</span>
+                    <span class="tool-tag">fs.read</span>
+                    <span class="entry-path">src/retry.ts</span>
+                    <span class="entry-state state-base">verbatim · snapshot a91c</span>
+                    <span class="entry-state state-superseded">superseded by E4</span>
+                  </div>
+                  <blockquote>“return retry(attempt, 1000);”</blockquote>
+                </div>
+
+                <div class="entry" data-entry="e3">
+                  <div class="entry-head">
+                    <span class="eid">E3</span>
+                    <span class="tool-tag">shell</span>
+                    <span class="entry-path">cargo test retry</span>
+                    <span class="entry-state state-base">verbatim · 2.4s</span>
+                  </div>
+                  <blockquote>“test retry_backoff ... FAILED”</blockquote>
+                </div>
+
+                <div class="entry entry-placeholder" data-placeholder>
+                  <span>next: <code>fs.edit src/retry.ts</code> → new evidence, old target stale</span>
+                </div>
+
+                <div class="entry entry-new" data-entry="e4">
+                  <div class="entry-head">
+                    <span class="eid">E4</span>
+                    <span class="tool-tag">fs.edit</span>
+                    <span class="entry-path">src/retry.ts</span>
+                    <span class="entry-state state-new">new · supersedes E2</span>
+                  </div>
+                  <blockquote>“+ return retry(attempt, backoff(attempt));”</blockquote>
+                </div>
+              </div>
+
+              <div class="ledger-context">
+                <div class="context-box">
+                  <div class="context-top">
+                    <span>MODEL VIEW</span>
+                    <span class="context-count">newest + pinned</span>
+                  </div>
+                  <div class="context-chips">
+                    <span class="ctx-chip pinned">E1 pinned</span>
+                    <span class="ctx-chip stale">E2 stale</span>
+                    <span class="ctx-chip">E3 newest</span>
+                    <span class="ctx-chip new">E4 newest</span>
+                  </div>
+                  <div class="context-fade" aria-hidden="true">
+                    <span>E5</span><span>E6</span><span>E7</span><span>E8</span><span>… full ledger on disk</span>
+                  </div>
+                </div>
+
+                <div class="answer-box">
+                  <div class="answer-top">
+                    <span>REPLY</span>
+                    <span class="answer-status" data-answer-status></span>
+                  </div>
+                  <p class="claim" data-claim="1">
+                    <span>The retry delay ignores the configured 250 ms backoff.</span>
+                    <sup class="cite" data-cite="e1">[E1]</sup>
+                  </p>
+                  <p class="claim" data-claim="2">
+                    <span class="claim-old">src/retry.ts hard-codes a 1000 ms delay.<sup class="cite" data-cite="e2">[E2]</sup></span>
+                    <span class="claim-new">The patch uses <code>backoff(attempt)</code> in <code>src/retry.ts</code>.<sup class="cite ok" data-cite="e4">[E4]</sup></span>
+                  </p>
+                  <p class="claim" data-claim="3">
+                    <span>The existing test reproduces the failure.</span>
+                    <sup class="cite" data-cite="e3">[E3]</sup>
+                  </p>
+
+                  <div class="quote-check">
+                    <span class="qc-icon qc-ok-icon">✓</span>
+                    <span class="qc-icon qc-warn-icon">!</span>
+                    <span class="qc-text qc-ok">quotes match ledger verbatim</span>
+                    <span class="qc-text qc-warn">E2 superseded — re-check required</span>
+                    <span class="qc-text qc-final">quotes verified against E1 / E3 / E4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ol class="step-rail" data-step-rail aria-label="Evidence ledger steps">
+              <li>
+                <button class="step-btn" type="button" data-step="0">
+                  <span class="step-index">01</span>
+                  <span class="step-copy"><strong>Record</strong><span>Every tool result becomes an append-only entry: verbatim text, workspace snapshot, stable <code>E#</code> ID.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="1">
+                  <span class="step-index">02</span>
+                  <span class="step-copy"><strong>Cite</strong><span>Claims reference entries by ID and verbatim quote. Quotes are checked mechanically against the stored text.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="2">
+                  <span class="step-index">03</span>
+                  <span class="step-copy"><strong>Supersede</strong><span>A file edit marks older evidence for that target stale. Stale or unknown citations are flagged, never trusted.</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="step-btn" type="button" data-step="3">
+                  <span class="step-index">04</span>
+                  <span class="step-copy"><strong>Stay bounded</strong><span>The prompt sees newest plus pinned cited entries — not the whole log. Verified tasks need fresh, cited evidence.</span></span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 03 / FEATURE DECK                                                  -->
+    <!-- ================================================================== -->
+    <section class="deck" id="features" data-section="features" data-deck style="--slides:6">
+      <div class="deck-sticky">
+        <div class="deck-ghost" aria-hidden="true">MACHINE</div>
+        <div class="deck-intro">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-num">03</span> THE REST OF THE MACHINE</div>
+            <h2>Everything else, <em>in gist.</em></h2>
+          </div>
+          <p class="deck-lede">One daemon. Real tools. Human answers. Pluggable models and tools — from the TUI to raw JSON.</p>
+        </div>
+
+        <div class="deck-viewport" data-deck-viewport>
+          <div class="deck-track" data-deck-track>
+
+            <!-- SLIDE 01 — DAEMON -->
+            <article class="feature-slide" data-slide="0">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>01</span> DAEMON + TUI</div>
+                <h3>A thin terminal over a real daemon.</h3>
+                <p>
+                  <code>acad</code> owns every session, tool call and log. Close the client, open another, or connect over SSH: work keeps running and resyncs from the event log.
+                </p>
+                <div class="tag-row">
+                  <span>local UDS</span>
+                  <span>SSH / stdio</span>
+                  <span>attach · replay · resync</span>
+                  <span>event-sourced JSONL</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-daemon" aria-label="Daemon and client sessions diagram">
+                  <div class="viz-top">
+                    <span>SESSION s4 · payments</span>
+                    <span class="status-pill"><span class="pulse-dot"></span> acad · resident</span>
+                  </div>
+                  <div class="daemon-net">
+                    <svg class="net-lines" viewBox="0 0 520 250" aria-hidden="true">
+                      <line x1="260" y1="125" x2="84" y2="56"></line>
+                      <line x1="260" y1="125" x2="436" y2="56"></line>
+                      <line x1="260" y1="125" x2="436" y2="194"></line>
+                    </svg>
+                    <div class="daemon-core">
+                      <span class="core-ring"></span>
+                      <span class="core-name">acad</span>
+                      <span class="core-sub">sessions · tools · log</span>
+                    </div>
+                    <div class="client-chip chip-tui"><span class="dot"></span> aca · TUI</div>
+                    <div class="client-chip chip-json"><span class="dot"></span> aca run · JSON</div>
+                    <div class="client-chip chip-ssh"><span class="dot"></span> ssh · stdio</div>
+                  </div>
+                  <div class="event-timeline">
+                    <div class="event-row"><span class="ev-num">01</span><span>attach</span><span class="ev-meta">client connected</span></div>
+                    <div class="event-row"><span class="ev-num">02</span><span>client drops</span><span class="ev-meta">turn keeps running</span></div>
+                    <div class="event-row"><span class="ev-num">03</span><span>reattach</span><span class="ev-meta">snapshot + replay from seq 42</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 02 — TOOLS -->
+            <article class="feature-slide" data-slide="1">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>02</span> TOOLS + PERMISSIONS</div>
+                <h3>Acts fast. <em>Asks first.</em></h3>
+                <p>
+                  Read, edit, search, inspect git, run shell and long jobs. Commands run inside Seatbelt or bubblewrap when possible; sandboxed work can auto-allow while risky actions always ask.
+                </p>
+                <div class="tag-row">
+                  <span>read-before-edit</span>
+                  <span>exact diffs</span>
+                  <span>allow similar</span>
+                  <span>critical-path breaker</span>
+                  <span>background jobs</span>
+                  <span>loop guards</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-tools" aria-label="Tools, sandbox and approval console">
+                  <div class="viz-top">
+                    <span>TOOLS · workspace /payments</span>
+                    <span class="status-pill">mode · ask</span>
+                  </div>
+                  <div class="tool-feed">
+                    <div class="tool-row tool-auto">
+                      <span class="tool-name">shell</span>
+                      <code>cargo test</code>
+                      <span class="badge ok">Seatbelt</span>
+                      <span class="badge">auto-allow</span>
+                    </div>
+
+                    <div class="approval-card">
+                      <div class="approval-head">
+                        <span class="tool-name">edit</span>
+                        <code>src/retry.ts</code>
+                        <span class="badge warn">asks first</span>
+                      </div>
+                      <div class="mini-diff">
+                        <span class="del">- const delay = 1000;</span>
+                        <span class="add">+ const delay = backoff(attempt);</span>
+                      </div>
+                      <div class="approval-actions">
+                        <span class="key">y</span><span>allow</span>
+                        <span class="key">s</span><span>allow similar</span>
+                        <span class="key">n</span><span>deny</span>
+                        <span class="key">e</span><span>explain</span>
+                      </div>
+                    </div>
+
+                    <div class="tool-row tool-danger">
+                      <span class="tool-name">shell</span>
+                      <code>rm -rf /</code>
+                      <span class="badge danger">critical · always asks</span>
+                    </div>
+
+                    <div class="job-strip">
+                      <span class="pulse-dot"></span>
+                      <span>job <code>cargo watch</code> promoted to background</span>
+                      <span class="badge">notify on wake</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 03 — QUESTIONS -->
+            <article class="feature-slide" data-slide="2">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>03</span> QUESTIONS + ATTENTION</div>
+                <h3>It asks when <em>it should.</em></h3>
+                <p>
+                  Native questions carry explained options, recommendations, multi-select and free-form answers. Recommended choices win at the deadline; a keypress buys more time. Approvals reach every attached client and your terminal rings when you’re away.
+                </p>
+                <div class="tag-row">
+                  <span>tabs + options</span>
+                  <span>recommended answers</span>
+                  <span>free-form</span>
+                  <span>+10s on keypress</span>
+                  <span>bell + OSC notify</span>
+                  <span>hang assessment</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-ask" aria-label="Question dialog and attention notification">
+                  <div class="viz-top">
+                    <span>QUESTION · deployment decisions</span>
+                    <span class="countdown">0:42</span>
+                  </div>
+                  <div class="question-body">
+                    <div class="question-tabs">
+                      <span class="active">Target</span>
+                      <span>Checks</span>
+                    </div>
+                    <p class="question-title">Where should the gateway deploy?</p>
+                    <div class="option selected">
+                      <span class="radio"></span>
+                      <span class="option-copy"><strong>Staging</strong><small>safe first</small></span>
+                      <span class="rec">recommended</span>
+                    </div>
+                    <div class="option">
+                      <span class="radio"></span>
+                      <span class="option-copy"><strong>Production</strong><small>live traffic</small></span>
+                    </div>
+                    <div class="question-foot">
+                      <span><span class="key">↵</span> answer</span>
+                      <span><span class="key">tab</span> switch</span>
+                      <span><span class="key">esc</span> dismiss</span>
+                      <span class="extend">keypress +10s</span>
+                    </div>
+                  </div>
+                  <div class="attention-pill">
+                    <span class="bell" aria-hidden="true">◉</span>
+                    <span>unfocused? bell + OSC notification</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 04 — PROVIDERS -->
+            <article class="feature-slide" data-slide="3">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>04</span> PROVIDERS</div>
+                <h3>Bring your models.<br><em>Switch mid-session.</em></h3>
+                <p>
+                  OpenCode and GitHub Copilot are bundled; LM Studio is discovered automatically; any OpenAI-compatible endpoint plugs in. Change provider, model and reasoning without restarting — per session or as the new default.
+                </p>
+                <div class="tag-row">
+                  <span>Copilot device login</span>
+                  <span>reasoning levels</span>
+                  <span>streaming SSE</span>
+                  <span>context-window probe</span>
+                  <span>retries + rate limits</span>
+                  <span>secrets from env / keychain</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-providers" aria-label="Provider switcher and reasoning levels">
+                  <div class="viz-top">
+                    <span>PROVIDERS</span>
+                    <span class="status-pill">active · copilot</span>
+                  </div>
+                  <div class="provider-list">
+                    <div class="provider-row active">
+                      <span class="provider-mark">◆</span>
+                      <span class="provider-name">copilot</span>
+                      <span class="provider-meta">GitHub device login</span>
+                      <span class="provider-state">ready</span>
+                    </div>
+                    <div class="provider-row">
+                      <span class="provider-mark">◇</span>
+                      <span class="provider-name">opencode</span>
+                      <span class="provider-meta">API key · env / secrets</span>
+                      <span class="provider-state">ready</span>
+                    </div>
+                    <div class="provider-row">
+                      <span class="provider-mark">◇</span>
+                      <span class="provider-name">lmstudio</span>
+                      <span class="provider-meta">local · auto-discovery</span>
+                      <span class="provider-state">loaded</span>
+                    </div>
+                    <div class="provider-row">
+                      <span class="provider-mark">◇</span>
+                      <span class="provider-name">custom</span>
+                      <span class="provider-meta">OpenAI-compatible endpoint</span>
+                      <span class="provider-state">ready</span>
+                    </div>
+                  </div>
+                  <div class="model-bar">
+                    <span class="model-name">copilot / gpt-5</span>
+                    <span class="reasoning">reasoning
+                      <span class="seg">auto</span>
+                      <span class="seg">low</span>
+                      <span class="seg">medium</span>
+                      <span class="seg active">high</span>
+                    </span>
+                  </div>
+                  <div class="provider-foot">choice applies at next turn boundary · saved per session + defaults</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 05 — MCP + EXTENSIONS -->
+            <article class="feature-slide" data-slide="4">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>05</span> MCP + EXTENSIONS</div>
+                <h3>Plugs into your stack.</h3>
+                <p>
+                  Connect MCP servers over stdio, HTTP or SSE with allow / ask / deny trust and hot-reloaded catalogs. Add project skills, slash commands and <code>^name</code> subagents with isolated context and scoped tools — none can widen permissions.
+                </p>
+                <div class="tag-row">
+                  <span>mcp.jsonc global + project</span>
+                  <span>tool.search / tool.load</span>
+                  <span>.aca/skills</span>
+                  <span>.aca/commands</span>
+                  <span>.aca/agents</span>
+                  <span>AGENTS.md</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-ext" aria-label="MCP servers, skills and subagents">
+                  <div class="viz-top">
+                    <span>WORKSPACE · .aca/</span>
+                    <span class="status-pill">2 MCP connected</span>
+                  </div>
+                  <div class="ext-grid">
+                    <div class="ext-card">
+                      <div class="ext-title">MCP SERVERS</div>
+                      <div class="mcp-row"><span class="dot ok"></span><span class="mcp-name">github</span><span class="trust allow">allow</span></div>
+                      <div class="mcp-row"><span class="dot ok"></span><span class="mcp-name">filesystem</span><span class="trust allow">allow</span></div>
+                      <div class="mcp-row"><span class="dot"></span><span class="mcp-name">browser</span><span class="trust ask">ask</span></div>
+                      <div class="ext-foot">stdio · http · sse · hot reload</div>
+                    </div>
+                    <div class="ext-card">
+                      <div class="ext-title">EXTEND</div>
+                      <div class="cmd-row"><span class="cmd-prefix">/</span><span class="cmd-name">deploy</span><small>.aca/commands</small></div>
+                      <div class="cmd-row"><span class="cmd-prefix">/</span><span class="cmd-name">review</span><small>.aca/skills</small></div>
+                      <div class="cmd-row"><span class="cmd-prefix">^</span><span class="cmd-name">researcher</span><small>.aca/agents · scoped</small></div>
+                      <div class="ext-foot">cannot widen permissions</div>
+                    </div>
+                  </div>
+                  <div class="tool-pill-row">
+                    <span>mcp__github__issue</span>
+                    <span>mcp__filesystem__read</span>
+                    <span>tool.search</span>
+                    <span>tool.load</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SLIDE 06 — HEADLESS + EVERYTHING -->
+            <article class="feature-slide" data-slide="5">
+              <div class="feature-copy">
+                <div class="feature-eyebrow"><span>06</span> HEADLESS + EVERYTHING</div>
+                <h3>Script it. Stream it. <em>Inspect it.</em></h3>
+                <p>
+                  <code>aca run</code> speaks text, JSON and stream-json with honest exit codes. Drive it over SSH or stdio, browse files in a dual-pane <code>F10</code> view, hot-reload themes you edit by asking, check <code>aca doctor</code> and upgrade in place.
+                </p>
+                <div class="tag-row">
+                  <span>text · json · stream-json</span>
+                  <span>exit 0 / 1 / 2 / 3 / 130</span>
+                  <span>F10 file browser</span>
+                  <span>F3 preview · F4 edit</span>
+                  <span>live themes</span>
+                  <span>doctor · reload · restart · upgrade</span>
+                </div>
+              </div>
+              <div class="feature-visual">
+                <div class="viz viz-headless" aria-label="Headless stream-json, file browser and themes">
+                  <div class="viz-top">
+                    <span>$ aca run --output-format stream-json "fix tests"</span>
+                    <span class="status-pill">exit 0</span>
+                  </div>
+                  <div class="json-stream">
+                    <div class="json-line"><span class="j-brace">{</span><span class="j-key">"type"</span>:<span class="j-str">"session"</span>,<span class="j-key">"session"</span>:<span class="j-str">"s4"</span><span class="j-brace">}</span></div>
+                    <div class="json-line"><span class="j-brace">{</span><span class="j-key">"type"</span>:<span class="j-str">"tool_call"</span>,<span class="j-key">"name"</span>:<span class="j-str">"edit"</span><span class="j-brace">}</span></div>
+                    <div class="json-line"><span class="j-brace">{</span><span class="j-key">"type"</span>:<span class="j-str">"tool_result"</span>,<span class="j-key">"is_error"</span>:<span class="j-bool">false</span><span class="j-brace">}</span></div>
+                    <div class="json-line"><span class="j-brace">{</span><span class="j-key">"type"</span>:<span class="j-str">"result"</span>,<span class="j-key">"text"</span>:<span class="j-str">"Fixed the retry loop."</span><span class="j-brace">}</span></div>
+                  </div>
+                  <div class="headless-grid">
+                    <div class="mini-panel">
+                      <div class="mini-title">FILE BROWSER · F10</div>
+                      <div class="file-row"><span>▸ src/</span><span class="file-meta">daemon</span></div>
+                      <div class="file-row selected"><span>retry.ts</span><span class="file-meta">edited</span></div>
+                      <div class="file-row"><span>tests/</span><span class="file-meta">3 passed</span></div>
+                    </div>
+                    <div class="mini-panel">
+                      <div class="mini-title">THEMES · hot reload</div>
+                      <div class="swatches" aria-hidden="true">
+                        <span class="sw dark"></span>
+                        <span class="sw light"></span>
+                        <span class="sw contrast"></span>
+                        <span class="sw lime"></span>
+                      </div>
+                      <div class="file-meta">default-dark · mono · high-contrast · yours</div>
+                    </div>
+                  </div>
+                  <div class="exit-row">
+                    <span class="exit-pill ok">0 answered</span>
+                    <span class="exit-pill">1 error</span>
+                    <span class="exit-pill">2 usage</span>
+                    <span class="exit-pill">3 stopped</span>
+                    <span class="exit-pill">130 interrupted</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <div class="deck-progress" aria-hidden="true"><span data-deck-bar></span></div>
+          <div class="deck-nav">
+            <div class="deck-dots" data-deck-dots aria-label="Feature slides"></div>
+            <div class="deck-arrows">
+              <button class="deck-arrow" type="button" data-deck-prev aria-label="Previous feature">←</button>
+              <button class="deck-arrow" type="button" data-deck-next aria-label="Next feature">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 04 / INSTALL                                                       -->
+    <!-- ================================================================== -->
+    <section class="cta" id="install" data-section="install">
+      <div class="cta-glow" data-parallax="0.1" aria-hidden="true"></div>
+      <div class="container">
+        <div class="cta-inner reveal">
+          <div class="eyebrow"><span class="eyebrow-num">04</span> INSTALL</div>
+          <h2>Put it to work.</h2>
+          <p>One command installs <code>aca</code> and <code>acad</code> to <code>~/.aca/bin</code>. Update any time with <code>aca upgrade</code>.</p>
+          <button class="install-bar install-bar-large copy-target" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+            <span class="install-prompt" aria-hidden="true">$</span>
+            <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+            <span class="copy-label">Copy</span>
+          </button>
+          <div class="cta-links">
+            <a href="https://github.com/rganin/aca-dist#readme" target="_blank" rel="noopener">Install guide <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/rganin/aca-dist/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="proof-strip" aria-label="Engineering highlights">
+            <span>event-sourced replay</span>
+            <span>schema upcasters</span>
+            <span>context compaction + artifacts</span>
+            <span>loop safeguards</span>
+            <span>deterministic E2E + trajectory evals</span>
+            <span>Linux + macOS CI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">ACA</span>
+        <span class="brand-sub">Another Coding Agent</span>
+      </a>
+      <div class="footer-links">
+        <a href="#htn">HTN</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#features">Features</a>
+        <a href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

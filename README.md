@@ -3,6 +3,8 @@
 Public binary releases for **ACA** (`aca` client + `acad` daemon) on macOS.
 The source code lives in a separate private repository.
 
+**Website:** https://rganin.github.io/aca-dist/ — HTN, evidence ledger, and the rest of the machine.
+
 ## Install or update
 
 ```bash
