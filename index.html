@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACA — Another Coding Agent</title>
-  <meta name="description" content="ACA is a coding agent that plans its work as a task network, cites its evidence, and runs in a real daemon. Persistent sessions, sandboxed tools, MCP, Copilot and headless JSON.">
+  <meta name="description" content="ACA is a coding agent with a fast ReAct loop, an evidence ledger, and an optional HTN task-network mode for deep research. Persistent sessions, sandboxed tools, MCP, Copilot and headless JSON.">
   <meta name="theme-color" content="#070a08">
   <meta property="og:title" content="ACA — Another Coding Agent">
-  <meta property="og:description" content="Plans its work. Shows its receipts. The coding agent with an HTN core and an evidence ledger.">
+  <meta property="og:description" content="Plans its work. Shows its receipts. The coding agent with an evidence ledger and an optional HTN research core.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rganin.github.io/aca-dist/">
   <link rel="canonical" href="https://rganin.github.io/aca-dist/">
@@ -72,11 +72,11 @@
               <span class="pulse-dot"></span>
               <span>Another Coding Agent</span>
               <span class="pill-divider">/</span>
-              <span>v0.2.2 · macOS builds</span>
+              <span>v0.2.3 · macOS builds</span>
             </div>
             <h1 class="reveal" style="--d:.06s">Plans its work.<br><span class="hl">Shows its receipts.</span></h1>
             <p class="hero-lede reveal" style="--d:.12s">
-              ACA turns every request into a guarded task network, cites the evidence behind every claim, and keeps running inside a real daemon — not a chat window.
+              ACA answers with a fast ReAct loop, cites the evidence behind every claim in a canonical ledger, and keeps running inside a real daemon — not a chat window. Turn on HTN task-network planning when a research problem needs it.
             </p>
 
             <div class="hero-actions reveal" style="--d:.18s">
@@ -137,7 +137,7 @@
 
         <div class="hero-meta reveal" style="--d:.26s">
           <span>Persistent daemon</span>
-          <span>HTN + evidence ledger</span>
+          <span>Evidence ledger · optional HTN</span>
           <span>Sandboxed tools</span>
           <span>MCP + subagents</span>
           <span>Copilot · OpenCode · LM Studio</span>
@@ -155,12 +155,13 @@
 
       <div class="container">
         <header class="section-head reveal">
-          <div class="eyebrow"><span class="eyebrow-num">01</span> HTN CORE</div>
-          <h2>A plan you can <em>actually inspect.</em></h2>
+          <div class="eyebrow"><span class="eyebrow-num">01</span> OPTIONAL · HTN CORE</div>
+          <h2>Opt-in task networks for <em>deep research.</em></h2>
           <p>
-            Every turn becomes a task network. A planner picks a validated method, work runs in dependency order, and only a dedicated synthesis task writes the answer. Failure rolls back and replans — it never silently drifts.
+            React with the evidence ledger is the default. Turn on <code>htn: true</code> for multi-source research, root-cause analysis, and other evidence-heavy investigations: a planner picks a validated method, work runs in dependency order, and a dedicated verification and synthesis pass writes the answer. Failure rolls back and replans — it never silently drifts.
           </p>
           <div class="tag-row">
+            <span>optional · <code>context.htn</code></span>
             <span>replayable</span>
             <span>guarded transitions</span>
             <span>work / verify / synthesize</span>
@@ -280,7 +281,7 @@
               <li>
                 <button class="step-btn" type="button" data-step="0">
                   <span class="step-index">01</span>
-                  <span class="step-copy"><strong>Goal</strong><span>A turn arrives as one root task — no drifting ReAct loop.</span></span>
+                  <span class="step-copy"><strong>Goal</strong><span>In HTN mode a turn arrives as one root task with explicit phases.</span></span>
                 </button>
               </li>
               <li>
@@ -334,7 +335,7 @@
 
       <div class="container">
         <header class="section-head reveal">
-          <div class="eyebrow"><span class="eyebrow-num">02</span> EVIDENCE LEDGER</div>
+          <div class="eyebrow"><span class="eyebrow-num">02</span> EVIDENCE LEDGER · DEFAULT</div>
           <h2>Answers with <em>receipts.</em></h2>
           <p>
             Every tool result gets a stable ID and a place in an append-only ledger. Claims cite entries by ID and verbatim quote. Change a file and old evidence is marked superseded; context stays bounded while the proof stays intact.
