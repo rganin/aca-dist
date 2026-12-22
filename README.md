@@ -3,7 +3,19 @@
 Public binary releases for **ACA** (`aca` client + `acad` daemon) on macOS.
 The source code lives in a separate private repository.
 
-**Website:** https://rganin.github.io/aca-dist/ — HTN, evidence ledger, and the rest of the machine.
+**Website:** https://rganin.github.io/aca-dist/ — the evidence ledger, optional HTN research mode, and the rest of the machine.
+
+## Agent modes
+
+- **React + evidence ledger (default)** — a fast ReAct tool loop. Every tool result gets a
+  stable `E#` ID and a place in an append-only evidence ledger, with a bounded view in
+  context so answers can cite the exact receipt.
+- **HTN task network (opt-in)** — enable with `"context": { "htn": true }` in
+  `~/.config/aca/config.jsonc`. Suited to deep research, multi-source investigations,
+  root-cause analysis, and other evidence-heavy tasks where explicit planning, verification,
+  and synthesis are worth the extra calls.
+- Set `"ledger": false` for plain React. Fresh sessions can also switch modes from the
+  **F12 Session modes** dialog.
 
 ## Install or update
 
