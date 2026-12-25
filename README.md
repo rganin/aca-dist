@@ -58,6 +58,30 @@ Raw gist command:
 curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee/raw/install.sh | bash
 ```
 
+## Highlights
+
+- **Prompt caching & context efficiency** — cache-shaped context prefixes, provider cache
+  keys/breakpoints, cached-token reporting, and optional cost-aware scheduling.
+- **Investigate / Plan / Build modes** — opt-in session modes with permission clamping and
+  approval-gated Build entry.
+- **Checkpoints, rewind & crash recovery** — per-turn content-addressed workspace and
+  conversation snapshots with `/rewind [id|last] [code|chat|both]`.
+- **Hooks & LSP diagnostics** — sandboxed project lifecycle hooks and post-edit diagnostics
+  pushed into context.
+- **Repo map, episodic memory & automations** — budgeted repository symbol map, local memory
+  recall with optional embeddings, and background job CPU/RSS sampling.
+- **Self-developing skills** — idle-pass learning over episodic memory with a versioned
+  ledger, distinctness checks, and `/skills` review (`activate`/`defer`/`retire`/`merge`).
+- **Incremental task memoization** — content-addressed HTN/planner/read-only tool reuse with
+  per-input invalidation and explicit side-effect opt-in.
+- **Counterfactual replay (Time Machine)** — branch any session at an event `Seq` with one
+  override, diff the result, scrub the timeline, promote a conflict-checked overlay, and
+  export an eval regression fixture.
+- **Multi-client attach** — read-only attachments and optional single-controller sessions.
+- **MCP & workspace polish** — paginated tool lists, provider-native deferred tools, client
+  instruction imports, approval-gated outside imports, path autocomplete, and sandboxed
+  built-in git/hands execution.
+
 ## Releases
 
 Each release publishes:
