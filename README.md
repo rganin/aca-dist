@@ -18,9 +18,11 @@ you a fast TUI, a scriptable CLI, and JSON output.
   with exact diffs, read-before-edit, a repository map, `AGENTS.md` instructions, hooks,
   and language-server diagnostics (LSP). Sandboxed execution, approvals, permission modes,
   network allowlists, and SSH host-key pinning keep risky actions under control.
-- **Long-running work that survives** — Background jobs report live progress and logs.
-  Detached jobs survive daemon restarts with their real exit codes, and planned tasks can
-  wait on a job and resume when it finishes.
+- **Long-running work that survives** — Tasks keep working across per-turn checkpoints and
+  automatic context compaction until finished or their active task budget runs out (12 h
+  default, configurable). Background jobs report live progress and logs. Detached jobs
+  survive daemon restarts with their real exit codes, and planned tasks can wait on a job
+  and resume when it finishes.
 - **Never lose work** — Persistent sessions, per-turn checkpoints, `/rewind`, crash
   recovery, resume/fork/rename, and read-only attach from another terminal.
 - **Time Machine** — Branch any session at any event, change one input (model, prompt, or
