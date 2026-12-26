@@ -14,6 +14,7 @@ ACA is a local background daemon (`acad`) plus a thin terminal client (`aca`). S
 - **Evidence ledger (default)** — Every tool result gets a stable `E#` ID in an append-only log. Answers cite entries by ID and verbatim quote, edits mark older evidence superseded, and the prompt sees a bounded view of the log. [Diagram](https://rganin.github.io/aca-dist/#ledger)
 - **HTN-style task planning (opt-in)** — Enable with `"context": { "htn": true }`. A planner picks a hand-written method template, validates or repairs the plan with a deterministic fallback, and builds a guarded, dependency-ordered network of work / verify / synthesize tasks. Supports worker delegation, human questions, and `Exec` tasks that park on durable jobs. **Fits best:** deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where falsification and an evidence-backed synthesis justify the extra planner and verify calls; small edits, clear-repro fixes, exploratory coding, quick turns, and tightly coupled cross-branch changes stay faster on the default simple loop. **Focused by design:** template-guided plans sized to the goal — 6 tasks for ordinary work, 12 for research, and 20 for deep research (lower on small models; hard ceiling 32, override with `context.maxPlanTasks`) — are planned up front for predictable cost, and one bounded replan can refresh the remaining plan from the current point when findings change the picture. [Diagram](https://rganin.github.io/aca-dist/#htn)
 - **Long-running work** — Productive turns cross iteration, token, and active-time checkpoints by folding history, auto-compacting, and continuing with the goal pinned. One active task budget (12 h default, configurable) spans continuations, recovery turns, and job wakes; approval and question waits are excluded.
+- **GOAP recovery checkpoint** — When a planned HTN branch fails, a small deterministic goal-oriented planner (`crates/aca-goap`) derives facts from the evidence ledger and task states and selects a bounded recovery sequence: gather evidence when none is current, re-verify when verification is unresolved, then synthesize. No extra model call; the decision is journaled and replayed.
 - **Guards and recovery** — Schema, budget, permission, loop/depth, and postcondition checks gate every transition. Progress audits catch cross-turn loops, failed turns get bounded triage, failed branches roll back and replan within limits, and parallel-safe tool calls fall back to serial on parse failure.
 - **Context economy** — Typed, budgeted context segments for system/goal, instructions, bounded history, evidence, artifacts, repo map, memory recall, diagnostics, and lazily loaded skills. Bulky payloads spill to the content-addressed artifact store with digests and stay fetchable via `artifact.read`; auto-compaction folds older work with a resume brief.
 - **Session modes (opt-in)** — Investigate, Plan, and Build via `/mode` or F12. Each mode carries its own skill bundle, network policy, and verification strictness; auto-selection never enters Build, and entering Build always asks for approval.
@@ -94,13 +95,13 @@ Update or pin a version from the client itself:
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.2.6  # pin a specific version
+aca upgrade --version 0.2.7  # pin a specific version
 ```
 
 Or pin a version with the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.6
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.7
 ```
 
 Installer options:
