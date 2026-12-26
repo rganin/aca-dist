@@ -1108,7 +1108,7 @@ section[id] {
 #ledger .s-flow { marker-end: url(#ledger-arrow); }
 #htn .s-flow { marker-end: url(#htn-arrow); }
 #skills .s-flow { marker-end: url(#skills-arrow); }
-#sparse .s-flow { marker-end: url(#sparse-arrow); }
+#selective-context .s-flow { marker-end: url(#selective-context-arrow); }
 
 .s-flow.is-active {
   stroke: var(--blue);

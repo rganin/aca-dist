@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://rganin.github.io/aca-dist/">
   <link rel="canonical" href="https://rganin.github.io/aca-dist/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261226d">
+  <link rel="stylesheet" href="assets/style.css?v=20261226e">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
         <a href="#skills">Skills</a>
-        <a href="#sparse">Sparse attention</a>
+        <a href="#selective-context">Selective context</a>
         <a href="#install">Install</a>
         <a class="nav-ext" href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -157,7 +157,7 @@
         <header class="section-heading">
           <p class="eyebrow">Features</p>
           <h2>Major features</h2>
-          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN-style task planning, self-improving skills, and sparse-attention research each have a detailed animated diagram below.</p>
+          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN-style task planning, self-improving skills, and selective-context research each have a detailed animated diagram below.</p>
         </header>
 
         <section class="feature-group" aria-labelledby="fg-loop">
@@ -261,9 +261,9 @@
             </li>
 
             <li class="feature-item">
-              <h4>Sparse attention <span class="tag research">Research only</span></h4>
+              <h4>Selective context <span class="tag research">Research only</span></h4>
               <p>An investigation into relevance-gated context selection: score small blocks cheaply, keep a pinned spine plus recent window plus top-k tail, and preserve prompt-cache prefixes. I4 live A/B is on hold and I5 journaling is blocked; the default assembler is unchanged.</p>
-              <p class="feature-link"><a href="#sparse">Open the sparse-attention diagram ↓</a></p>
+              <p class="feature-link"><a href="#selective-context">Open the selective-context diagram ↓</a></p>
             </li>
           </ul>
         </section>
@@ -1102,26 +1102,26 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- Diagram 04 — Sparse attention                                    -->
+    <!-- Diagram 04 — Selective context                                   -->
     <!-- ================================================================ -->
-    <section class="section diagram-section" id="sparse">
+    <section class="section diagram-section" id="selective-context">
       <div class="wrap">
         <header class="section-heading">
           <p class="eyebrow">Diagram 04 · research only · not shipped</p>
-          <h2>How the sparse-attention experiment works</h2>
+          <h2>How the selective-context experiment works</h2>
           <p class="lede">Sparse attention in the model itself is out of reach for a harness that calls hosted APIs. ACA's Phase 12 investigation tested the layer it can control: relevance-gated selection of small context blocks with a cache-safe prompt layout. The experiment was measured and closed as a no-go for now — the diagram shows the proposed design and the gate it did not clear.</p>
         </header>
 
         <div class="callout warn">
           <strong>Status: research only — not a feature you can turn on.</strong>
-          The default assembler is unchanged. I4 live A/B is on hold and I5 journaling is blocked under the re-open conditions in <code>docs/sparse-attention.md</code> §6.8 (≥0.90 oracle recall at ≤50% token budget, a powered document study, and per-request cache-hit telemetry).
+          The default assembler is unchanged. I4 live A/B is on hold and I5 journaling is blocked under the re-open conditions in <code>docs/selective-context.md</code> §6.8 (≥0.90 oracle recall at ≤50% token budget, a powered document study, and per-request cache-hit telemetry).
         </div>
 
-        <figure class="schematic" data-schematic data-duration="5000" aria-label="Sparse attention experiment animated diagram">
+        <figure class="schematic" data-schematic data-duration="5000" aria-label="Selective context experiment animated diagram">
           <div class="schematic-bar">
             <div class="schematic-title">
               <span class="dot-amber" aria-hidden="true"></span>
-              <span>Sparse attention research schematic</span>
+              <span>Selective context research schematic</span>
               <span class="schematic-sub">proposed design + measured outcome</span>
             </div>
             <div class="schematic-controls" aria-label="Diagram controls">
@@ -1133,12 +1133,12 @@
 
           <p class="scroll-hint">Scroll the diagram sideways to see all of it.</p>
 
-          <div class="schematic-scroll" tabindex="0" aria-label="Sparse attention schematic, horizontally scrollable on small screens">
-            <svg class="schematic-svg" viewBox="0 0 1200 780" role="img" aria-labelledby="sparse-title sparse-desc">
-              <title id="sparse-title">Sparse attention research design and results</title>
-              <desc id="sparse-desc">Layer 0 sparse kernels inside the model are unreachable through hosted APIs. The Layer 1 harness experiment indexes evictable blocks while keeping a pinned spine, scores blocks cheaply with max-pooled multi-feature relevance, then assembles a cache-safe prompt with pinned spine, recent window, and top-k tail. The measured oracle recall tops out around 0.85 versus a 0.90 gate, so I4 live A/B is on hold, I5 journaling is blocked, and the feature is not shipped.</desc>
+          <div class="schematic-scroll" tabindex="0" aria-label="Selective context schematic, horizontally scrollable on small screens">
+            <svg class="schematic-svg" viewBox="0 0 1200 780" role="img" aria-labelledby="selective-context-title selective-context-desc">
+              <title id="selective-context-title">Selective context research design and results</title>
+              <desc id="selective-context-desc">Layer 0 sparse kernels inside the model are unreachable through hosted APIs. The Layer 1 harness experiment indexes evictable blocks while keeping a pinned spine, scores blocks cheaply with max-pooled multi-feature relevance, then assembles a cache-safe prompt with pinned spine, recent window, and top-k tail. The measured oracle recall tops out around 0.85 versus a 0.90 gate, so I4 live A/B is on hold, I5 journaling is blocked, and the feature is not shipped.</desc>
               <defs>
-                <marker id="sparse-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <marker id="selective-context-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                   <path d="M0 0 L10 5 L0 10 Z" fill="#9aa7b4"/>
                 </marker>
               </defs>
@@ -1257,7 +1257,7 @@
               <!-- Bottom results -->
               <g class="s-node" data-steps="4,5">
                 <rect x="32" y="480" width="1136" height="270" rx="14" class="s-shape"/>
-                <text x="54" y="512" class="s-title">What the experiments found · docs/sparse-attention.md §6.8</text>
+                <text x="54" y="512" class="s-title">What the experiments found · docs/selective-context.md §6.8</text>
                 <rect x="1008" y="490" width="140" height="28" rx="7" fill="#fff7ed" stroke="#f3cf9d"/>
                 <text x="1078" y="509" class="s-small amber-text" text-anchor="middle">NOT SHIPPED</text>
 
@@ -1291,7 +1291,7 @@
 
                 <rect x="660" y="606" width="488" height="56" rx="9" fill="#fff7ed" stroke="#f3cf9d"/>
                 <text x="676" y="628" class="s-title amber-text">I5 journaling — BLOCKED</text>
-                <text x="676" y="648" class="s-small">context.sparse is not implemented; default assembler unchanged.</text>
+                <text x="676" y="648" class="s-small">context.selective is not implemented; default assembler unchanged.</text>
 
                 <rect x="660" y="672" width="488" height="56" rx="9" fill="#f7f9fb" stroke="#dfe5ec"/>
                 <text x="676" y="694" class="s-title">I7 decision — keep as research</text>
@@ -1300,7 +1300,7 @@
             </svg>
           </div>
 
-          <div class="schematic-steps" role="group" aria-label="Sparse attention steps">
+          <div class="schematic-steps" role="group" aria-label="Selective context steps">
             <button type="button" class="s-step is-active" data-schematic-step="0" aria-current="step" data-title="Separate two layers" data-caption="L0 (sparse kernels inside the model) is unreachable through hosted APIs, and I6 found owning it does not pay back. L1 (harness-side block selection) is the testable idea, and it is research only.">
               <span class="s-step-num">01</span><span class="s-step-label">Two layers</span>
             </button>
@@ -1388,8 +1388,8 @@
           <div class="install-card">
             <h3>Pin a version or customize</h3>
             <pre><code>aca upgrade                  # latest release
-aca upgrade --version 0.2.9  # pin a specific version</code></pre>
-            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.9
+aca upgrade --version 0.2.10  # pin a specific version</code></pre>
+            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.10
 curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin
 curl -fsSL ... | bash -s -- --no-modify-path
 curl -fsSL ... | bash -s -- --help</code></pre>
@@ -1417,7 +1417,7 @@ curl -fsSL ... | bash -s -- --help</code></pre>
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
         <a href="#skills">Skills</a>
-        <a href="#sparse">Sparse attention</a>
+        <a href="#selective-context">Selective context</a>
         <a href="#install">Install</a>
         <a href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
