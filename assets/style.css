@@ -436,7 +436,12 @@ code {
 /* ---------- Demo -------------------------------------------------------- */
 
 .demo-section {
+  padding: 52px 0 64px;
   background: linear-gradient(180deg, #f2f0ea 0%, var(--bg) 100%);
+}
+
+.demo-section .section-heading {
+  margin-bottom: 28px;
 }
 
 .demo-figure {
