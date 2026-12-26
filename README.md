@@ -9,15 +9,15 @@ you a fast TUI, a scriptable CLI, and JSON output.
 ## Features
 
 - **Flexible agent modes** — Start with a fast chat loop that cites the evidence behind
-  every answer, or turn on task-network planning for deep research and large changes.
-  See [Agent modes](#agent-modes) below.
+  every answer, or turn on task-network (HTN) planning for deep research and large
+  changes. See [Agent modes](#agent-modes) below.
 - **Bring your own models** — Works with OpenAI-compatible APIs, Anthropic Claude, Google
   Gemini, GitHub Copilot, OpenCode, and local LM Studio. Switch provider, model, or
   reasoning level mid-session; prompt caching lowers the cost of repeated context.
 - **Real coding tools, safely** — Read, search, edit, inspect Git, and run shell commands
   with exact diffs, read-before-edit, a repository map, `AGENTS.md` instructions, hooks,
-  and LSP diagnostics. Sandboxed execution, approvals, permission modes, network
-  allowlists, and SSH host-key pinning keep risky actions under control.
+  and language-server diagnostics (LSP). Sandboxed execution, approvals, permission modes,
+  network allowlists, and SSH host-key pinning keep risky actions under control.
 - **Long-running work that survives** — Background jobs report live progress and logs.
   Detached jobs survive daemon restarts with their real exit codes, and planned tasks can
   wait on a job and resume when it finishes.
@@ -27,9 +27,9 @@ you a fast TUI, a scriptable CLI, and JSON output.
   tool result), inspect the diff, promote a clean overlay back to your workspace, or
   export it as a replayable regression test.
 - **Extensible and scriptable** — Connect MCP servers over stdio, HTTP, or SSE; add
-  project skills, slash commands, and subagents; enable local memory and self-improving
-  learned skills. `aca run` supports text, JSON, and streaming JSON output with
-  `--resume`, `--mode`, `--attach`, and `--json-schema`.
+  project skills, slash commands, and subagents; enable local memory and learned skills
+  that improve from repeated workflows. `aca run` supports text, JSON, and streaming JSON
+  output with `--resume`, `--mode`, `--attach`, and `--json-schema`.
 - **A terminal UI built for work** — File browser, jobs and context panes, built-in and
   hot-reloading custom themes, inline questions and approvals, and desktop notifications
   when a prompt needs you.
@@ -38,7 +38,7 @@ you a fast TUI, a scriptable CLI, and JSON output.
 
 - **React + evidence ledger (default)** — a fast tool loop where every tool result gets a
   stable reference in an append-only evidence ledger, so answers can cite their receipts.
-- **HTN task network (opt-in)** — enable with `"context": { "htn": true }` in
+- **Task-network planning (HTN, opt-in)** — enable with `"context": { "htn": true }` in
   `~/.config/aca/config.jsonc`. Adds explicit planning, verification, and synthesis for
   deep research, multi-source investigation, root-cause analysis, and large refactors.
 - **Session modes** — opt-in Investigate / Plan / Build transitions via
