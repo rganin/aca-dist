@@ -240,15 +240,8 @@ code {
   min-width: 0;
 }
 
-.hero-sentence {
-  max-width: 440px;
-  font-size: 17px;
-  line-height: 1.52;
-  color: var(--ink-2);
-}
-
 .hero-features-title {
-  margin-top: 22px;
+  margin-top: 0;
   color: var(--muted);
   font-size: 13px;
   font-weight: 700;
