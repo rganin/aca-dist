@@ -240,16 +240,7 @@ code {
   min-width: 0;
 }
 
-.hero-kicker {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
 .hero-sentence {
-  margin-top: 10px;
   max-width: 440px;
   font-size: 17px;
   line-height: 1.52;
@@ -534,22 +525,6 @@ code {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.demo-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.demo-caption a {
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* ---------- Sections ---------------------------------------------------- */
