@@ -120,17 +120,22 @@
 
             <li class="feature-item">
               <h4>Long-running work</h4>
-              <p>Productive turns cross iteration, token, and active-time checkpoints by folding history, auto-compacting, and continuing with the original goal pinned. One active task budget (12 h default, configurable) spans continuations, recovery turns, and background-job wakes.</p>
+              <p>Productive turns cross iteration, token, and active-time checkpoints by folding history, auto-compacting, and continuing with the original goal pinned. One active task budget (12 h default, configurable) spans continuations, recovery turns, and background-job wakes; approval and question waits are excluded.</p>
             </li>
 
             <li class="feature-item">
               <h4>Guards &amp; recovery</h4>
-              <p>Schema, budget, permission, loop/depth, and postcondition checks gate every transition. Progress audits catch cross-turn loops, failed turns get bounded read-only triage, and failed branches roll back and replan within limits.</p>
+              <p>Schema, budget, permission, loop/depth, and postcondition checks gate every transition. Progress audits catch cross-turn loops, failed turns get bounded read-only triage, and failed branches roll back and replan within limits. Parallel-safe tool calls batch together; a parse failure falls back to serial.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Context economy</h4>
+              <p>Typed context segments are assembled under a per-provider token budget: pinned instructions and goal, bounded history, evidence, artifacts, repo map, memory recall, diagnostics, and lazily loaded skill bodies. Bulky payloads spill to the content-addressed artifact store with digests and stay fetchable through <code>artifact.read</code>; automatic compaction folds older work with a resume brief.</p>
             </li>
 
             <li class="feature-item">
               <h4>Session modes <span class="tag opt-in">Opt-in</span></h4>
-              <p>Investigate, Plan, and Build modes via <code>/mode</code> or the F12 dialog. Each mode brings its own skill bundle, network policy, and verification strictness; entering Build always asks for approval.</p>
+              <p>Investigate, Plan, and Build modes via <code>/mode</code> or the F12 dialog. Each mode brings its own skill bundle, network policy, and verification strictness; auto-selection never enters Build, and entering Build always asks for approval.</p>
             </li>
           </ul>
         </section>
@@ -140,22 +145,27 @@
           <ul class="feature-list">
             <li class="feature-item">
               <h4>Real coding tools</h4>
-              <p>Read, write, search, exact multi-file edits, read-only <code>git</code> tools, shell, artifact access, repository map, LSP diagnostics, and hooks. Read-before-edit, exact diffs, <code>AGENTS.md</code> instructions, <code>@</code> client paths, and <code>@@</code> daemon paths keep edits grounded.</p>
+              <p>Read, write, search, exact edits, git, shell, artifacts, repo map, LSP, and hooks are built in, with read-before-edit and exact diffs keeping changes grounded.</p>
+              <ul class="feature-sublist">
+                <li><strong>Built-in tools:</strong> <code>fs.read</code>, <code>fs.write</code>, <code>edit</code>, <code>edit.multi</code>, <code>search</code>, <code>shell</code>, <code>artifact.read</code>, <code>repo.map</code>, and read-only <code>git.status</code> / <code>git.diff</code> / <code>git.log</code> / <code>git.show</code>.</li>
+                <li><strong>Editing safety:</strong> read-before-edit, unique match and content-fingerprint staleness checks, unified diffs, paged 60 KiB reads, 32 KiB shell command cap (4 KiB inline argument cap), and streamed tool output with elapsed time.</li>
+                <li><strong>Project context:</strong> <code>AGENTS.md</code> hierarchy with imports and path-scoped rules, <code>@</code> client paths and <code>@@</code> daemon paths, tree-sitter repo map with PageRank, lazy LSP diagnostics, and sandboxed lifecycle hooks (PreToolUse, PostToolUse, PostToolUseFailure, Stop, SessionStart, PreCompact, PostCompact; exit 2 blocks and returns output to the model).</li>
+              </ul>
             </li>
 
             <li class="feature-item">
               <h4>Sandbox &amp; permissions</h4>
-              <p>Seatbelt on macOS and bubblewrap on Linux confine shell commands; sandboxed work can auto-allow while everything else follows deny / ask / allow rules. Approvals show diffs, critical-path commands always ask, secrets are redacted, and SSH host keys are pinned.</p>
+              <p>Seatbelt on macOS and bubblewrap on Linux confine shell commands; sandboxed work can auto-allow while everything else follows deny / ask / allow rules. Approvals show diffs with allow once, allow similar, deny, and explain; similar rules are saved durably for non-destructive prefixes and session-only for destructive ones. Critical-path commands always ask, secrets resolve through env → keychain → secrets file and are redacted, network allowlists apply per mode, and SSH host keys are pinned.</p>
             </li>
 
             <li class="feature-item">
               <h4>Background jobs</h4>
-              <p>Long commands become durable jobs with live logs, progress, CPU/RSS, and wake-on-finish. Detached jobs survive daemon restarts with real exit codes, and planned HTN <code>Exec</code> tasks park on a job and resume when it ends.</p>
+              <p>Long commands become durable jobs with live logs, progress parsing, CPU/RSS sampling, elapsed time, and wake-on-finish. Detached jobs use an out-of-daemon supervisor so they survive restarts with real exit codes and log digests; orphan cleanup and reattachment are handled. HTN <code>Exec</code> tasks park on a durable job and resume when it ends.</p>
             </li>
 
             <li class="feature-item">
               <h4>Checkpoints, rewind &amp; crash recovery</h4>
-              <p>Per-turn snapshots of tracked files and conversation state power <code>/rewind [id|last] [code|chat|both]</code>. An effect journal with idempotency keys lets crash recovery surface or abandon unfinished work instead of guessing.</p>
+              <p>Per-turn content-addressed snapshots of tracked files and conversation state power <code>/rewind [id|last] [code|chat|both]</code>, with retention limits. An effect journal with idempotency keys lets crash recovery surface or abandon unfinished work instead of guessing, and an unresolved tool start produces a recovery notice on restart.</p>
             </li>
 
             <li class="feature-item">
@@ -170,12 +180,12 @@
           <ul class="feature-list">
             <li class="feature-item">
               <h4>Episodic memory</h4>
-              <p>Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; new prompts get bounded recall plus <code>memory.*</code> tools and a recall subagent.</p>
+              <p>Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; new prompts get bounded recall plus <code>memory.*</code> tools and a recall subagent. Thinking and attachments are never indexed.</p>
             </li>
 
             <li class="feature-item">
               <h4>Incremental memoization</h4>
-              <p>HTN task outcomes, planner results, and pure read-only tools are cached per workspace by content hash. Unchanged work replays with zero model or tool calls; editing a file invalidates only the tasks that consumed it. Side-effecting tools require explicit opt-in and a TTL.</p>
+              <p>HTN task outcomes, planner results, and pure read-only tools are cached per workspace by content hash. Unchanged work replays with zero model or tool calls; editing a file invalidates only the tasks that consumed it. Side-effecting tools require explicit opt-in and a TTL, and the workspace file watcher marks affected entries stale.</p>
             </li>
 
             <li class="feature-item">
@@ -193,51 +203,131 @@
         </section>
 
         <section class="feature-group" aria-labelledby="fg-models">
-          <h3 class="group-title" id="fg-models">Models &amp; extensibility</h3>
+          <h3 class="group-title" id="fg-models">Providers &amp; models</h3>
           <ul class="feature-list">
             <li class="feature-item">
-              <h4>Bring your own models</h4>
-              <p>OpenAI-compatible endpoints, native Anthropic Messages and Gemini GenerateContent, GitHub Copilot, OpenCode, and local LM Studio. Switch provider, model, or reasoning level mid-session; prompt caching, streaming, retries, and rate limits are built in.</p>
+              <h4>Supported providers</h4>
+              <p>ACA works with hosted APIs, gateways, and local runtimes through one provider model:</p>
+              <ul class="feature-sublist">
+                <li><strong>Bundled:</strong> <code>opencode</code> (OpenCode Go/Console via <code>OPENCODE_API_KEY</code> or ACA's secrets file) and <code>copilot</code> (GitHub Copilot with ACA's own device login, its own stored token, and the account's full chat-capable model catalogue including enterprise/custom models). Both are always listed in <code>/providers</code>, with missing-credential reasons shown until configured.</li>
+                <li><strong>Local:</strong> LM Studio (local or remote server; automatic chat-model discovery with loaded models first, embeddings excluded, and no hard-coded model required) plus any local OpenAI-compatible server such as Ollama or llama.cpp.</li>
+                <li><strong>Native wire formats:</strong> Anthropic Messages (<code>type: "anthropic"</code>) and Gemini GenerateContent (<code>type: "gemini"</code>), with streaming, tool calls, usage accounting, cache controls, and structured output support.</li>
+                <li><strong>OpenAI-compatible APIs:</strong> OpenAI and compatible endpoints/gateways such as OpenRouter, Groq, Together, Fireworks, Mistral, DeepSeek, xAI, or your own server via <code>type: "openai_compatible"</code>.</li>
+              </ul>
             </li>
 
             <li class="feature-item">
+              <h4>Model &amp; reasoning controls</h4>
+              <p>Switch provider, model, and reasoning level (<code>auto</code>, <code>low</code>, <code>medium</code>, <code>high</code>) mid-session with <code>/providers</code> or <code>/models</code> without restarting. In the provider modal, <code>m</code> opens the model list and <code>r</code> cycles reasoning; Enter applies at the next turn boundary for a running session and becomes the default for new sessions. The status bar shows <code>provider/model · reasoning:level</code>; choices persist per session and in <code>defaults.json</code>. Catalogues refresh on open, context windows are discovered or probed, and unavailable providers stay visible with the reason.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Prompt caching &amp; request resilience</h4>
+              <p>Prompt caching is on by default with a cache-shaped stable prefix, per-provider cache keys/breakpoints, and usage reporting. OpenAI-compatible requests send <code>prompt_cache_key</code>; Anthropic supports up to four <code>cache_control</code> breakpoints; Gemini uses implicit prefix caching; dialect auto-detects or can be pinned per provider. Streaming SSE includes retries with backoff and jitter, connect and idle timeouts, per-endpoint concurrency/rate limits, provider capability degradation, and secret resolution from env, keychain, or <code>secrets.env</code>.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="feature-group" aria-labelledby="fg-extend">
+          <h3 class="group-title" id="fg-extend">Extensibility &amp; scripting</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>MCP</h4>
-              <p>Connect stdio, Streamable HTTP, or legacy HTTP/SSE servers with allow / ask / deny trust, a protected trust store, revocation, hot reload, sandboxed launch, and crash isolation. External tool schemas enter on demand through <code>tool.search</code> and <code>tool.load</code>.</p>
+              <p>Connect stdio, Streamable HTTP, or legacy HTTP/SSE servers with allow / ask / deny trust, a protected trust store, revocation, hot reload, sandboxed launch, and crash isolation. Global and per-project catalogs merge and dedupe by identity; server health is visible in the side panel. External tool schemas enter on demand through <code>tool.search</code> and <code>tool.load</code> as <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>.</p>
             </li>
 
             <li class="feature-item">
               <h4>Skills, commands &amp; subagents</h4>
-              <p>Project <code>SKILL.md</code> skills load lazily by relevance; <code>.aca/commands/*.md</code> add slash commands; <code>.aca/agents/*.md</code> define <code>^name</code> subagents with isolated context and scoped tools. None of them can widen permissions.</p>
+              <p>Extend the agent from the project or user config without changing the binary:</p>
+              <ul class="feature-sublist">
+                <li><strong>Skills:</strong> <code>.aca/skills/&lt;name&gt;/SKILL.md</code> (plus shipped skills such as <code>aca-theme</code> and learned skills) load lazily by relevance and are invoked with <code>/name</code> or automatically.</li>
+                <li><strong>Commands:</strong> flat <code>.aca/commands/*.md</code> macros expand <code>$ARGUMENTS</code> / <code>$N</code>, appear in the slash palette and F1 help without shadowing built-ins, and can be queued mid-turn.</li>
+                <li><strong>Subagents:</strong> <code>.aca/agents/*.md</code> define <code>^name</code> roles with isolated context, own budget/turn cap, scoped tools intersected with the parent, optional model override, and mode clamped so permissions cannot widen.</li>
+              </ul>
             </li>
 
             <li class="feature-item">
               <h4>Headless &amp; scriptable</h4>
-              <p><code>aca run</code> and <code>-p</code> support text, JSON, and streaming JSON with <code>--resume</code>, <code>--mode</code>, <code>--attach</code>, and <code>--json-schema</code>, plus honest exit codes. CLI commands cover timeline, branch, diff, promote, export, upgrade, doctor, reload, and restart.</p>
+              <p>Automate and embed ACA through the CLI:</p>
+              <ul class="feature-sublist">
+                <li><strong>One-shot runs:</strong> <code>aca run</code> and <code>aca -p</code> support text, JSON, and streaming JSON output (<code>session</code>, <code>delta</code>, <code>tool_call</code>, <code>tool_result</code>, <code>notice</code>, <code>result</code>, <code>stopped</code>, <code>error</code>) with <code>--resume</code>, <code>--mode</code>, <code>--attach</code> (read-only), and <code>--json-schema</code>. Exit codes: 0 answered, 1 error, 2 usage, 3 stopped by guard/budget, 130 interrupted.</li>
+                <li><strong>CLI commands:</strong> <code>timeline</code>, <code>branch</code>, <code>diff</code>, <code>promote</code>, <code>export</code>, <code>upgrade</code>, <code>doctor</code>, <code>restart</code>, <code>reload</code>, plus <code>--workspace</code>, <code>--theme</code>, <code>--version</code>, and per-directory resume with <code>-c</code>.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section class="feature-group" aria-labelledby="fg-ui">
+          <h3 class="group-title" id="fg-ui">Interface, file manager &amp; editor</h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <h4>Workspace panes &amp; composer</h4>
+              <p>A keyboard-first terminal workspace built for long sessions:</p>
+              <ul class="feature-sublist">
+                <li><strong>Panes:</strong> Story (streamed chat, markdown, diffs, tool cards, foldable work groups), Plan (live HTN tree), Context (per-segment token usage and eviction), Tools, and Logs. A collapsible right side panel shows Jobs (spinners, elapsed time, progress, expandable output, cancel), Queued, and MCP sections with health counters; <code>Ctrl+O</code> or <code>/jobs</code> toggles it.</li>
+                <li><strong>Composer:</strong> live activity line, context gauge, model/reasoning status, function bar, F1 help, slash-command palette with ghost completion, <code>@</code>/<code>@@</code> path completion, <code>^name</code> subagent mentions, mid-turn queued messages, multi-line input, <code>Ctrl+G</code> external <code>$EDITOR</code>, bracketed paste, and paste of text/images/files.</li>
+                <li><strong>Interaction &amp; performance:</strong> mouse click/scroll plus keyboard navigation, text selection with copy, copy fields for URLs/codes/values, cached and virtualized long-chat rendering (10k-item regression), inline error cards, reconnect banner with snapshot + replay resync.</li>
+              </ul>
+            </li>
+
+            <li class="feature-item">
+              <h4>Questions &amp; approvals</h4>
+              <p>Native question prompts carry tabs, explained options, a recommended badge, multi-select, free-form answers, and a countdown; any keypress adds 10 seconds. A question auto-proceeds only when every tab has a recommended answer, otherwise it waits; hang assessment handles stalled prompts. Approval modals show unified diffs with allow once, allow similar, deny, and explain (with live advisory inference). Accept-edits can auto-apply workspace edits for the session while shell, git, sensitive paths, explicit asks, and read-only mode still gate.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Built-in file manager</h4>
+              <p>A Midnight-Commander-style file browser lives inside the client:</p>
+              <ul class="feature-sublist">
+                <li><strong>Navigation:</strong> <code>F10</code> toggles chat ⇄ files, <code>F9</code> flips both panes between <code>@</code> client and <code>@@</code> daemon, <code>F2</code> opens a dual-pane layout, <code>Tab</code> switches focus. Tree expand/collapse and scope-to-directory, <code>.</code>/<code>..</code> rows with browsing above the workspace, hidden-file toggle, recursive type-to-filter, natural list scrolling, mouse support, and <code>/files</code> from the composer.</li>
+                <li><strong>Operations:</strong> multi-select with <code>Space</code> and Shift-range, <code>F5</code> copy, <code>F6</code> move, <code>F7</code> new directory, <code>F8</code> delete to system trash when available with overwrite/delete confirmation, atomic per-item partial-failure reporting, permission/readability detail line, and auto-refresh when files change.</li>
+                <li><strong>Deliberate limits:</strong> drag-and-drop, new-file, sorting controls, and trash browsing/restore are not included.</li>
+              </ul>
+            </li>
+
+            <li class="feature-item">
+              <h4>Preview &amp; built-in editor</h4>
+              <p><code>F3</code> opens a full-screen preview with parsed/raw Markdown toggle, content find on <code>F7</code>, and binary/oversize labels. <code>F4</code> opens a raw syntax-highlighted editor with save on <code>F2</code>/<code>Ctrl+S</code>, cursor and word movement, selection, cut/copy/paste, bracketed paste, and a dirty-close prompt (save, discard, keep editing). Local files fall back to <code>$VISUAL</code>/<code>$EDITOR</code> for binary, non-UTF-8, or large files; on the <code>@@</code> side both preview and editor read and write through the daemon.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Themes &amp; appearance</h4>
+              <p>Built-in themes are <code>default-dark</code>, <code>default-light</code>, <code>high-contrast</code>, and <code>mono</code>; <code>NO_COLOR</code> or <code>TERM=dumb</code> selects mono. User themes are JSONC files under <code>~/.config/aca/themes/</code> with colors, styles, spacing, borders, symbols, and component sizes. Selection order is <code>--theme</code>, <code>ACA_THEME</code>, active-theme, legacy <code>theme.jsonc</code>, then the environment default. <code>/theme</code> previews live, <code>/theme &lt;name&gt;</code>, <code>/theme list</code>, and <code>/theme reload</code> manage it; valid edits hot-reload within about a second. You can ask the agent to create or tune a theme through the shipped <code>aca-theme</code> skill and validated <code>theme</code> tool; built-ins stay read-only.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Dialogs, shortcuts &amp; attention</h4>
+              <p>Built-in slash commands: <code>/help</code>, <code>/new</code>, <code>/sessions</code>, <code>/fork</code>, <code>/rename</code>, <code>/cd</code>, <code>/providers</code>, <code>/models</code>, <code>/theme</code>, <code>/jobs</code>, <code>/files</code>, <code>/compact</code>, <code>/mode</code>, <code>/rewind</code>, <code>/timeline</code>, <code>/branch</code>, <code>/branch-diff</code>, <code>/promote</code>, <code>/export</code>, <code>/skills</code>, and <code>/quit</code>, plus dynamic project commands and skills. <code>F1</code> opens help, <code>F12</code> opens session modes / welcome, <code>Ctrl+C</code> copies a selection or asks to exit, and <code>Ctrl+R</code> refreshes the browser. When an approval or question needs input while the terminal is unfocused, ACA rings the terminal bell and sends an OSC desktop notification (protocol auto-detected; <code>ACA_BELL</code>, <code>ACA_NOTIFICATIONS</code>, <code>ACA_ATTENTION</code>, and <code>ACA_NOTIFICATION_PROTOCOL</code> override it).</p>
             </li>
           </ul>
         </section>
 
         <section class="feature-group" aria-labelledby="fg-control">
-          <h3 class="group-title" id="fg-control">Control, replay &amp; interface</h3>
+          <h3 class="group-title" id="fg-control">Control, replay &amp; platform</h3>
           <ul class="feature-list">
             <li class="feature-item">
-              <h4>Persistent daemon + TUI</h4>
-              <p><code>acad</code> owns sessions, tools, jobs, and logs; the <code>aca</code> client is a fast terminal view over local UDS or SSH/stdio. Close and reattach, watch from a read-only second client, or use the file browser, jobs/context panes, hot-reloading themes, inline questions, and desktop notifications.</p>
+              <h4>Persistent daemon &amp; multi-client</h4>
+              <p><code>acad</code> owns sessions, tools, jobs, and logs; the <code>aca</code> client is a thin view over owner-only local UDS or SSH/stdio, with optional loopback TCP bearer-token auth. Close and reattach, resync from snapshot + <code>since</code>-seq replay, or watch from a read-only second client (<code>multiClient.sharedControl</code> controls whether later attachments can mutate). The daemon autostarts, can idle-shutdown, drains gracefully, and supports <code>aca reload</code> (hot config) and <code>aca restart</code>. Sessions auto-name, use the launch directory as workspace, resume per directory with <code>-c</code>, and support fork, rename, delete, and a queryable session catalog.</p>
             </li>
 
             <li class="feature-item">
-              <h4>Time Machine <span class="tag shipped">Shipped</span></h4>
-              <p>Branch any session at any event and change one input — model, prompt, tool result, context budget, guard, method, or scheduler. Inspect the diff, promote a clean scratch overlay with a three-way merge, or export a replayable regression fixture.</p>
+              <h4>Time Machine</h4>
+              <p>Branch any session at any event and change one input — model, prompt, tool result, context budget, guard, method, or scheduler. Inspect the diff, promote a clean scratch overlay with a three-way merge, or export a replayable regression fixture. TUI commands: <code>/timeline</code>, <code>/branch</code>, <code>/branch-diff</code>, <code>/promote</code>, <code>/export</code>; matching CLI subcommands exist. Live side effects are opt-in and bounded by <code>replay.branchMaxLive</code>.</p>
             </li>
 
             <li class="feature-item">
               <h4>Event-sourced &amp; replayable</h4>
-              <p>Every session is an append-only JSONL log with schema versioning and upcasters. Replay rebuilds the task network, evidence ledger, and folded history; rotated logs and deterministic replay keep old sessions loadable and testable.</p>
+              <p>Every session is an append-only JSONL log with schema versioning and pure upcasters. Replay rebuilds the task network, evidence ledger, and folded history exactly; deterministic replay records nondeterministic provider/tool I/O and re-applies it. Rotated JSONL segments and a session cap keep long-lived state manageable, and old logs stay loadable across schema versions.</p>
             </li>
 
             <li class="feature-item">
-              <h4>Evals, observability &amp; platform</h4>
-              <p>Scripted and live trajectory evals, plan-shape assertions, model-judge sampling, and CI gates ship with structured logs, trace IDs, metrics, and <code>aca doctor</code>. Runs on macOS and Linux; releases ship for Apple Silicon and Intel, with installer, upgrade, and remote deployment support.</p>
+              <h4>Evals, observability &amp; diagnostics</h4>
+              <p>Scripted and live trajectory evals, plan-shape assertions, model-judge sampling, and CI gates ship with structured logs, trace IDs, and metrics. <code>aca doctor</code> reports config, providers, tools, sandbox runtime reasons, hooks, LSP, and MCP health; errors are surfaced as inline cards in the TUI and JSON events in headless runs. Secret scanning/redaction applies to logs, artifacts, memories, and learned skills.</p>
+            </li>
+
+            <li class="feature-item">
+              <h4>Platform, install &amp; remote</h4>
+              <p>Runs on macOS and Linux. Public macOS releases ship Apple Silicon and Intel binaries; the installer verifies <code>SHA256SUMS</code>, installs <code>aca</code> + <code>acad</code> into one directory, adds it to PATH, and stops a running daemon. <code>aca upgrade</code> updates or pins versions. Remote deployment supports a macOS client with a Linux daemon over SSH (musl builds, atomic releases, systemd service, health check, rollback, strict host-key/known-hosts pinning). Multi-root workspaces and <code>@</code>/<code>@@</code> path namespaces work across local and remote targets.</p>
             </li>
           </ul>
         </section>
