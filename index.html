@@ -37,45 +37,123 @@
   </header>
 
   <main id="main">
+    <h1 class="sr-only">ACA — Another Coding Agent</h1>
+
     <!-- ================================================================ -->
     <!-- Hero + demo                                                      -->
     <!-- ================================================================ -->
     <section class="hero" id="intro">
       <div class="wrap">
-        <div class="hero-lead">
-          <p class="eyebrow">Terminal coding agent · macOS builds</p>
-          <h1>ACA — Another Coding Agent</h1>
-          <p class="hero-sentence" id="what-is-aca">
-            ACA is a persistent terminal coding agent that can plan work as a replayable task network, cites its answers in an evidence ledger, and keeps long jobs running until they finish.
-          </p>
+        <div class="hero-grid">
+          <figure class="hero-demo" id="demo">
+            <a class="demo-frame" href="assets/slugline-hero.svg" target="_blank" rel="noopener" aria-label="Open the full-size ACA demo animation">
+              <img src="assets/slugline-hero.svg" width="1272" height="880" decoding="async" alt="30-second animated ACA demo: launch in read-only mode, switch permissions to ask, send a bug-fix prompt to Qwen 4, review the proposed diff, run cargo test as a background job, read the cited answer, and preview the fixed Rust file in the built-in file browser.">
+            </a>
+            <figcaption class="demo-caption">
+              <span>30-second loop · a real Qwen 4 session replayed through the live TUI</span>
+              <a href="assets/slugline-hero.svg" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+
+          <aside class="hero-features" aria-labelledby="hero-features-title">
+            <p class="hero-kicker">Terminal coding agent · local daemon + TUI</p>
+            <p class="hero-sentence" id="what-is-aca">
+              Persistent sessions with replayable task plans, a cited evidence ledger, and background jobs that outlive the client.
+            </p>
+            <h2 class="hero-features-title" id="hero-features-title">Features</h2>
+            <ul class="hero-feature-list">
+              <li>
+                <a href="#fg-loop">
+                  <strong>Agent loop</strong>
+                  <span>ReAct default; compaction; guarded recovery.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#ledger">
+                  <strong>Evidence ledger</strong>
+                  <span>Append-only E# log; verbatim-checked citations.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#htn">
+                  <strong>HTN task planning</strong>
+                  <span>Opt-in phase network: work, verify, synthesize.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fg-tools">
+                  <strong>Tools &amp; safety</strong>
+                  <span>Sandbox, exact edits, approvals, durable jobs.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fg-learning">
+                  <strong>Memory &amp; learning</strong>
+                  <span>Local recall, content-hash memoization, learned skills.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fg-models">
+                  <strong>Providers &amp; models</strong>
+                  <span>Anthropic, Gemini, OpenAI-compatible, LM Studio.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fg-ui">
+                  <strong>Workspace &amp; editor</strong>
+                  <span>Panes, file manager, preview/editor, themes.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fg-control">
+                  <strong>Replay &amp; daemon</strong>
+                  <span>Event-sourced sessions, Time Machine, multi-client.</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
         </div>
 
-        <div class="install-block">
-          <div class="install-panel">
-            <div class="install-head">
-              <span class="install-heading">Install</span>
-              <span class="install-meta">macOS · Apple Silicon &amp; Intel</span>
-              <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
-                <span class="copy-label">Copy</span>
-              </button>
-            </div>
-            <div class="install-command">
-              <span class="install-prompt" aria-hidden="true">$</span>
-              <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+        <div class="install-block" id="hero-install">
+          <div class="install-top">
+            <h2 class="install-title">Install</h2>
+            <div class="install-tabs" role="tablist" aria-label="Platform">
+              <button class="install-tab" type="button" role="tab" id="hero-tab-macos" aria-selected="true" aria-controls="hero-panel-macos">macOS</button>
+              <button class="install-tab" type="button" role="tab" id="hero-tab-windows" aria-selected="false" aria-controls="hero-panel-windows" tabindex="-1">Windows <span class="tab-pending">Pending</span></button>
+              <button class="install-tab" type="button" role="tab" id="hero-tab-linux" aria-selected="false" aria-controls="hero-panel-linux" tabindex="-1">Linux <span class="tab-pending">Pending</span></button>
             </div>
           </div>
-          <p class="hero-note">Installs <code>aca</code> + <code>acad</code> to <code>~/.aca/bin</code>. Update later with <code>aca upgrade</code>.</p>
-        </div>
 
-        <figure class="hero-demo" id="demo">
-          <a class="demo-frame" href="assets/slugline-hero.svg" target="_blank" rel="noopener" aria-label="Open the full-size ACA demo animation">
-            <img src="assets/slugline-hero.svg" width="1272" height="880" decoding="async" alt="30-second animated ACA demo: launch in read-only mode, switch permissions to ask, send a bug-fix prompt to Qwen 4, review the proposed diff, run cargo test as a background job, read the cited answer, and preview the fixed Rust file in the built-in file browser.">
-          </a>
-          <figcaption class="demo-caption">
-            <span>30-second loop · a real Qwen 4 session replayed through the live TUI</span>
-            <a href="assets/slugline-hero.svg" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+          <div class="install-tabpanel" role="tabpanel" id="hero-panel-macos" aria-labelledby="hero-tab-macos">
+            <div class="install-panel">
+              <div class="install-head">
+                <span class="install-meta">macOS · Apple Silicon &amp; Intel</span>
+                <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <div class="install-command">
+                <span class="install-prompt" aria-hidden="true">$</span>
+                <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+              </div>
+            </div>
+            <p class="hero-note">Installs <code>aca</code> + <code>acad</code> to <code>~/.aca/bin</code>. Update later with <code>aca upgrade</code>.</p>
+          </div>
+
+          <div class="install-tabpanel" role="tabpanel" id="hero-panel-windows" aria-labelledby="hero-tab-windows" hidden>
+            <div class="install-pending">
+              <span class="pending-badge">Pending</span>
+              <p>Windows builds are not published yet. ACA currently targets macOS and Linux.</p>
+            </div>
+          </div>
+
+          <div class="install-tabpanel" role="tabpanel" id="hero-panel-linux" aria-labelledby="hero-tab-linux" hidden>
+            <div class="install-pending">
+              <span class="pending-badge">Pending</span>
+              <p>Public Linux builds are not published yet. Linux daemons are supported for remote deployment over SSH.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1270,20 +1348,41 @@
         <header class="section-heading">
           <p class="eyebrow">Install</p>
           <h2>Install ACA</h2>
-          <p class="lede">One command installs or updates <code>aca</code> and <code>acad</code> on macOS, for Apple Silicon and Intel Macs. The installer verifies <code>SHA256SUMS</code>, adds <code>~/.aca/bin</code> to your PATH, and stops any running <code>acad</code>.</p>
+          <p class="lede">macOS builds are available for Apple Silicon and Intel. Windows and Linux builds are pending. The installer verifies <code>SHA256SUMS</code>, adds <code>~/.aca/bin</code> to your PATH, and stops any running <code>acad</code>.</p>
         </header>
 
-        <div class="install-panel install-panel-wide">
-          <div class="install-head">
-            <span class="install-heading">Install</span>
-            <span class="install-meta">macOS · Apple Silicon &amp; Intel · installs or updates the latest release</span>
-            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
-              <span class="copy-label">Copy</span>
-            </button>
+        <div class="install-tabs" role="tablist" aria-label="Platform">
+          <button class="install-tab" type="button" role="tab" id="bottom-tab-macos" aria-selected="true" aria-controls="bottom-panel-macos">macOS</button>
+          <button class="install-tab" type="button" role="tab" id="bottom-tab-windows" aria-selected="false" aria-controls="bottom-panel-windows" tabindex="-1">Windows <span class="tab-pending">Pending</span></button>
+          <button class="install-tab" type="button" role="tab" id="bottom-tab-linux" aria-selected="false" aria-controls="bottom-panel-linux" tabindex="-1">Linux <span class="tab-pending">Pending</span></button>
+        </div>
+
+        <div class="install-tabpanel" role="tabpanel" id="bottom-panel-macos" aria-labelledby="bottom-tab-macos">
+          <div class="install-panel install-panel-wide">
+            <div class="install-head">
+              <span class="install-meta">macOS · Apple Silicon &amp; Intel · installs or updates the latest release</span>
+              <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="install-command">
+              <span class="install-prompt" aria-hidden="true">$</span>
+              <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+            </div>
           </div>
-          <div class="install-command">
-            <span class="install-prompt" aria-hidden="true">$</span>
-            <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+        </div>
+
+        <div class="install-tabpanel" role="tabpanel" id="bottom-panel-windows" aria-labelledby="bottom-tab-windows" hidden>
+          <div class="install-pending">
+            <span class="pending-badge">Pending</span>
+            <p>Windows builds are not published yet. ACA currently targets macOS and Linux.</p>
+          </div>
+        </div>
+
+        <div class="install-tabpanel" role="tabpanel" id="bottom-panel-linux" aria-labelledby="bottom-tab-linux" hidden>
+          <div class="install-pending">
+            <span class="pending-badge">Pending</span>
+            <p>Public Linux builds are not published yet. Linux daemons are supported for remote deployment over SSH.</p>
           </div>
         </div>
 
