@@ -122,7 +122,7 @@
               <p>Set <code>context.htn: true</code> to plan a turn up front as a guarded phase network: pick a hand-written method template, run work / verify / synthesize tasks, delegate isolated workers, ask the human, park on jobs, and recover from failures.</p>
               <ul class="feature-sublist">
                 <li><strong>Fits best:</strong> deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where falsification and an evidence-backed synthesis justify the extra planner and verify calls. Small edits, clear-repro fixes, exploratory coding, quick turns, and tightly coupled branch changes stay faster on the default simple loop.</li>
-                <li><strong>Focused by design:</strong> template-guided plans of up to six phases, planned up front for predictable cost; one bounded replan can refresh the remaining plan from the current point when findings change the picture.</li>
+                <li><strong>Focused by design:</strong> template-guided plans sized to the goal — 6 tasks for ordinary work, 12 for research, and 20 for deep research (lower on small models; hard ceiling 32, override with <code>context.maxPlanTasks</code>) — planned up front for predictable cost; one bounded replan can refresh the remaining plan from the current point when findings change the picture.</li>
               </ul>
               <p class="feature-link"><a href="#htn">Open the HTN diagram ↓</a></p>
             </li>
@@ -593,7 +593,7 @@
         </header>
 
         <div class="callout">
-          <strong>Best for:</strong> deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where checkable verification and synthesis are worth the extra planner and verify calls. <strong>Simple loop fits best for:</strong> targeted edits, clear-repro bug fixes, exploratory coding where each step builds on the last, and quick turns. <strong>Focused by design:</strong> template-guided plans of up to six phases, planned up front for predictable cost; one bounded replan can refresh the remaining plan from the current point when findings change the picture.
+          <strong>Best for:</strong> deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where checkable verification and synthesis are worth the extra planner and verify calls. <strong>Simple loop fits best for:</strong> targeted edits, clear-repro bug fixes, exploratory coding where each step builds on the last, and quick turns. <strong>Focused by design:</strong> template-guided plans sized to the goal — 6 tasks for ordinary work, 12 for research, 20 for deep research (lower on small models; hard ceiling 32, override with <code>context.maxPlanTasks</code>) — planned up front for predictable cost; one bounded replan can refresh the remaining plan from the current point when findings change the picture.
         </div>
 
         <figure class="schematic" data-schematic data-duration="5200" aria-label="HTN task network animated diagram">
