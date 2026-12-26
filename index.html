@@ -69,11 +69,11 @@
           <dl>
             <div>
               <dt>Default</dt>
-              <dd>Fast React loop + evidence ledger</dd>
+              <dd>Simple ReAct loop + evidence ledger</dd>
             </div>
             <div>
               <dt>Opt-in</dt>
-              <dd>HTN task-network planning with verify &amp; synthesize</dd>
+              <dd>HTN-style phase planning for deep investigation</dd>
             </div>
             <div>
               <dt>Runs</dt>
@@ -100,12 +100,17 @@
         <header class="section-heading">
           <p class="eyebrow">Features</p>
           <h2>Major features</h2>
-          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN task networks, self-improving skills, and sparse-attention research each have a detailed animated diagram below.</p>
+          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN-style task planning, self-improving skills, and sparse-attention research each have a detailed animated diagram below.</p>
         </header>
 
         <section class="feature-group" aria-labelledby="fg-loop">
           <h3 class="group-title" id="fg-loop">Agent loop</h3>
           <ul class="feature-list">
+            <li class="feature-item">
+              <h4>Simple ReAct loop <span class="tag default">Default</span></h4>
+              <p>The default turn is a plain observe → call tools → answer loop with the evidence ledger, no upfront planner call. Best for most coding work: targeted edits, bug fixes with a clear reproduction, exploration where each step depends on what the last tool returned, and quick turns where planning would add cost without improving the result.</p>
+            </li>
+
             <li class="feature-item">
               <h4>Evidence ledger <span class="tag default">Default</span></h4>
               <p>Every tool result gets a stable <code>E#</code> ID in an append-only log. Answers cite entries with quotes checked against the stored text; edits mark older evidence superseded, and the model sees a bounded view instead of the whole history.</p>
@@ -113,8 +118,12 @@
             </li>
 
             <li class="feature-item">
-              <h4>HTN task networks <span class="tag opt-in">Opt-in</span></h4>
-              <p>Set <code>context.htn: true</code> to turn a prompt into a guarded, dependency-ordered task network: pick a method template, validate or repair the plan, run work / verify / synthesize tasks, delegate isolated workers, ask the human, park on jobs, and recover from failures.</p>
+              <h4>HTN-style task planning <span class="tag opt-in">Opt-in</span></h4>
+              <p>Set <code>context.htn: true</code> to plan a turn up front as a guarded phase network: pick a hand-written method template, run work / verify / synthesize tasks, delegate isolated workers, ask the human, park on jobs, and recover from failures. Best for deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where falsification and an evidence-backed synthesis justify the extra planner and verify calls.</p>
+              <ul class="feature-sublist">
+                <li><strong>Not a fit for:</strong> small edits, clear-repro bug fixes, exploratory coding where each step depends on the last observation, quick turns, or tightly coupled changes across branches — keep the default simple loop there.</li>
+                <li><strong>Honest limits:</strong> HTN-style, not classical HTN. The model fills a template of up to six phases planned up front; the one bounded replan cancels the remaining phases and replans from the current point rather than expanding a branch after new information.</li>
+              </ul>
               <p class="feature-link"><a href="#htn">Open the HTN diagram ↓</a></p>
             </li>
 
@@ -579,9 +588,13 @@
       <div class="wrap">
         <header class="section-heading">
           <p class="eyebrow">Diagram 02 · shipped · opt-in with <code>context.htn: true</code></p>
-          <h2>How HTN builds a task network from your prompt — and runs it</h2>
-          <p class="lede">HTN turns one prompt into a guarded task network before doing the work. A planner picks a method template, fills its slots, validates the plan, and falls back deterministically if needed. The scheduler then runs ready tasks in dependency order while every transition is checked and journaled.</p>
+          <h2>How HTN-style task planning builds and runs a task network</h2>
+          <p class="lede">When enabled, a turn is planned before the work starts: a planner picks a method template, fills its slots, validates the plan, and falls back deterministically if needed. The scheduler then runs ready tasks in dependency order while every transition is checked and journaled.</p>
         </header>
+
+        <div class="callout">
+          <strong>Use it for:</strong> deep research, multi-source investigation, root-cause analysis, and long multi-phase jobs where checkable verification and synthesis are worth the extra planner and verify calls. <strong>Keep the default simple ReAct loop for:</strong> targeted edits, clear-repro bug fixes, exploratory coding, and quick turns. <strong>Honest scope:</strong> HTN-style, not classical HTN — the model fills a hand-written template of up to six phases planned up front, and one bounded replan restarts the remaining plan instead of expanding a branch.
+        </div>
 
         <figure class="schematic" data-schematic data-duration="5200" aria-label="HTN task network animated diagram">
           <div class="schematic-bar">
