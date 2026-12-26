@@ -6,7 +6,7 @@ ACA is a persistent terminal coding agent that can plan work as a replayable tas
 
 ACA is a local background daemon (`acad`) plus a thin terminal client (`aca`). Sessions, tools, and long-running jobs live in the daemon, so closing the client does not stop the work.
 
-## Features
+## Major features
 
 ### Agent loop
 

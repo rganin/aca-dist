@@ -99,147 +99,147 @@
       <div class="wrap">
         <header class="section-heading">
           <p class="eyebrow">Features</p>
-          <h2>Every major feature</h2>
-          <p class="lede">Grouped so it is easy to scan. Four core ideas have detailed animated diagrams below: the ledger, HTN task networks, self-improving skills, and the sparse-attention research.</p>
+          <h2>Major features</h2>
+          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN task networks, self-improving skills, and sparse-attention research each have a detailed animated diagram below.</p>
         </header>
 
         <section class="feature-group" aria-labelledby="fg-loop">
           <h3 class="group-title" id="fg-loop">Agent loop</h3>
-          <div class="feature-grid">
-            <article class="feature-card">
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>Evidence ledger <span class="tag default">Default</span></h4>
               <p>Every tool result gets a stable <code>E#</code> ID in an append-only log. Answers cite entries with quotes checked against the stored text; edits mark older evidence superseded, and the model sees a bounded view instead of the whole history.</p>
-              <p class="card-link"><a href="#ledger">Open the ledger diagram ↓</a></p>
-            </article>
+              <p class="feature-link"><a href="#ledger">Open the ledger diagram ↓</a></p>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>HTN task networks <span class="tag opt-in">Opt-in</span></h4>
               <p>Set <code>context.htn: true</code> to turn a prompt into a guarded, dependency-ordered task network: pick a method template, validate or repair the plan, run work / verify / synthesize tasks, delegate isolated workers, ask the human, park on jobs, and recover from failures.</p>
-              <p class="card-link"><a href="#htn">Open the HTN diagram ↓</a></p>
-            </article>
+              <p class="feature-link"><a href="#htn">Open the HTN diagram ↓</a></p>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Long-running work</h4>
               <p>Productive turns cross iteration, token, and active-time checkpoints by folding history, auto-compacting, and continuing with the original goal pinned. One active task budget (12 h default, configurable) spans continuations, recovery turns, and background-job wakes.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Guards &amp; recovery</h4>
               <p>Schema, budget, permission, loop/depth, and postcondition checks gate every transition. Progress audits catch cross-turn loops, failed turns get bounded read-only triage, and failed branches roll back and replan within limits.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Session modes <span class="tag opt-in">Opt-in</span></h4>
               <p>Investigate, Plan, and Build modes via <code>/mode</code> or the F12 dialog. Each mode brings its own skill bundle, network policy, and verification strictness; entering Build always asks for approval.</p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </section>
 
         <section class="feature-group" aria-labelledby="fg-tools">
           <h3 class="group-title" id="fg-tools">Coding tools &amp; safety</h3>
-          <div class="feature-grid">
-            <article class="feature-card">
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>Real coding tools</h4>
               <p>Read, write, search, exact multi-file edits, read-only <code>git</code> tools, shell, artifact access, repository map, LSP diagnostics, and hooks. Read-before-edit, exact diffs, <code>AGENTS.md</code> instructions, <code>@</code> client paths, and <code>@@</code> daemon paths keep edits grounded.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Sandbox &amp; permissions</h4>
               <p>Seatbelt on macOS and bubblewrap on Linux confine shell commands; sandboxed work can auto-allow while everything else follows deny / ask / allow rules. Approvals show diffs, critical-path commands always ask, secrets are redacted, and SSH host keys are pinned.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Background jobs</h4>
               <p>Long commands become durable jobs with live logs, progress, CPU/RSS, and wake-on-finish. Detached jobs survive daemon restarts with real exit codes, and planned HTN <code>Exec</code> tasks park on a job and resume when it ends.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Checkpoints, rewind &amp; crash recovery</h4>
               <p>Per-turn snapshots of tracked files and conversation state power <code>/rewind [id|last] [code|chat|both]</code>. An effect journal with idempotency keys lets crash recovery surface or abandon unfinished work instead of guessing.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Prompt-injection defense</h4>
               <p>Tool output is treated as untrusted data. Quarantine rules, secret redaction, network allowlists per mode, and permission checks keep fetched or generated text from widening what the agent can do.</p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </section>
 
         <section class="feature-group" aria-labelledby="fg-learning">
           <h3 class="group-title" id="fg-learning">Memory, reuse &amp; learning</h3>
-          <div class="feature-grid">
-            <article class="feature-card">
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>Episodic memory</h4>
               <p>Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; new prompts get bounded recall plus <code>memory.*</code> tools and a recall subagent.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Incremental memoization</h4>
               <p>HTN task outcomes, planner results, and pure read-only tools are cached per workspace by content hash. Unchanged work replays with zero model or tool calls; editing a file invalidates only the tasks that consumed it. Side-effecting tools require explicit opt-in and a TTL.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Self-improving skills <span class="tag shipped">Shipped</span></h4>
               <p>An idle pass mines condensed transcripts for recurring intents, guidance, and working tool recipes, then runs a distinctness gate against shipped, user, and learned skills. Candidates move <code>draft → shadow → active</code>, are versioned, merged, deferred, or retired, and can never grant tools or permissions.</p>
-              <p class="card-link"><a href="#skills">Open the self-improving skills diagram ↓</a></p>
-            </article>
+              <p class="feature-link"><a href="#skills">Open the self-improving skills diagram ↓</a></p>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Sparse attention <span class="tag research">Research only</span></h4>
               <p>An investigation into relevance-gated context selection: score small blocks cheaply, keep a pinned spine plus recent window plus top-k tail, and preserve prompt-cache prefixes. I4 live A/B is on hold and I5 journaling is blocked; the default assembler is unchanged.</p>
-              <p class="card-link"><a href="#sparse">Open the sparse-attention diagram ↓</a></p>
-            </article>
-          </div>
+              <p class="feature-link"><a href="#sparse">Open the sparse-attention diagram ↓</a></p>
+            </li>
+          </ul>
         </section>
 
         <section class="feature-group" aria-labelledby="fg-models">
           <h3 class="group-title" id="fg-models">Models &amp; extensibility</h3>
-          <div class="feature-grid">
-            <article class="feature-card">
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>Bring your own models</h4>
               <p>OpenAI-compatible endpoints, native Anthropic Messages and Gemini GenerateContent, GitHub Copilot, OpenCode, and local LM Studio. Switch provider, model, or reasoning level mid-session; prompt caching, streaming, retries, and rate limits are built in.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>MCP</h4>
               <p>Connect stdio, Streamable HTTP, or legacy HTTP/SSE servers with allow / ask / deny trust, a protected trust store, revocation, hot reload, sandboxed launch, and crash isolation. External tool schemas enter on demand through <code>tool.search</code> and <code>tool.load</code>.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Skills, commands &amp; subagents</h4>
               <p>Project <code>SKILL.md</code> skills load lazily by relevance; <code>.aca/commands/*.md</code> add slash commands; <code>.aca/agents/*.md</code> define <code>^name</code> subagents with isolated context and scoped tools. None of them can widen permissions.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Headless &amp; scriptable</h4>
               <p><code>aca run</code> and <code>-p</code> support text, JSON, and streaming JSON with <code>--resume</code>, <code>--mode</code>, <code>--attach</code>, and <code>--json-schema</code>, plus honest exit codes. CLI commands cover timeline, branch, diff, promote, export, upgrade, doctor, reload, and restart.</p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </section>
 
         <section class="feature-group" aria-labelledby="fg-control">
           <h3 class="group-title" id="fg-control">Control, replay &amp; interface</h3>
-          <div class="feature-grid">
-            <article class="feature-card">
+          <ul class="feature-list">
+            <li class="feature-item">
               <h4>Persistent daemon + TUI</h4>
               <p><code>acad</code> owns sessions, tools, jobs, and logs; the <code>aca</code> client is a fast terminal view over local UDS or SSH/stdio. Close and reattach, watch from a read-only second client, or use the file browser, jobs/context panes, hot-reloading themes, inline questions, and desktop notifications.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Time Machine <span class="tag shipped">Shipped</span></h4>
               <p>Branch any session at any event and change one input — model, prompt, tool result, context budget, guard, method, or scheduler. Inspect the diff, promote a clean scratch overlay with a three-way merge, or export a replayable regression fixture.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Event-sourced &amp; replayable</h4>
               <p>Every session is an append-only JSONL log with schema versioning and upcasters. Replay rebuilds the task network, evidence ledger, and folded history; rotated logs and deterministic replay keep old sessions loadable and testable.</p>
-            </article>
+            </li>
 
-            <article class="feature-card">
+            <li class="feature-item">
               <h4>Evals, observability &amp; platform</h4>
               <p>Scripted and live trajectory evals, plan-shape assertions, model-judge sampling, and CI gates ship with structured logs, trace IDs, metrics, and <code>aca doctor</code>. Runs on macOS and Linux; releases ship for Apple Silicon and Intel, with installer, upgrade, and remote deployment support.</p>
-            </article>
-          </div>
+            </li>
+          </ul>
         </section>
       </div>
     </section>
