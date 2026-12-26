@@ -204,15 +204,12 @@ code {
 /* ---------- Hero -------------------------------------------------------- */
 
 .hero {
-  padding: 80px 0 72px;
+  padding: 40px 0 44px;
   border-bottom: 1px solid var(--border-soft);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-  gap: 56px;
-  align-items: start;
+.hero-lead {
+  max-width: 840px;
 }
 
 .eyebrow {
@@ -240,7 +237,7 @@ code {
   color: var(--ink-2);
 }
 
-.hero-copy,
+.hero-lead,
 .install-block,
 .install-panel,
 .install-command {
@@ -248,8 +245,8 @@ code {
 }
 
 .install-block {
-  margin-top: 30px;
-  max-width: 760px;
+  margin-top: 24px;
+  max-width: 800px;
 }
 
 .install-panel {
@@ -360,92 +357,9 @@ code {
   font-size: 14px;
 }
 
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.button-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button-link:hover {
-  background: #2b323c;
-  color: #fff;
-}
-
-.button-link.secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-}
-
-.button-link.secondary:hover {
-  background: var(--surface-soft);
-  color: var(--ink);
-}
-
-.glance {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 24px 8px;
-  box-shadow: var(--shadow);
-}
-
-.glance-title {
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-
-.glance dl > div {
-  display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--border-soft);
-}
-
-.glance dt {
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 600;
-  padding-top: 1px;
-}
-
-.glance dd {
-  color: var(--ink-2);
-  font-size: 14.5px;
-  line-height: 1.5;
-}
-
-/* ---------- Demo -------------------------------------------------------- */
-
-.demo-section {
-  padding: 52px 0 64px;
-  background: linear-gradient(180deg, #f2f0ea 0%, var(--bg) 100%);
-}
-
-.demo-section .section-heading {
-  margin-bottom: 28px;
-}
-
-.demo-figure {
-  margin: 0;
+.hero-demo {
+  margin: 26px 0 0;
+  scroll-margin-top: 84px;
 }
 
 .demo-frame {
@@ -469,55 +383,20 @@ code {
   height: auto;
 }
 
-.demo-figure figcaption {
-  margin-top: 22px;
-}
-
-.demo-beats {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px 20px;
-}
-
-.demo-beats li {
-  padding-top: 10px;
-  border-top: 2px solid var(--border);
-}
-
-.demo-beats strong {
-  display: block;
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 660;
-  letter-spacing: -0.01em;
-}
-
-.demo-beats span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
-.demo-open {
+.demo-caption {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 18px;
-  margin-top: 18px;
-  font-size: 14.5px;
-  font-weight: 600;
+  gap: 4px 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
 }
 
-.demo-meta {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 450;
+.demo-caption a {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* ---------- Sections ---------------------------------------------------- */
@@ -1236,15 +1115,6 @@ section[id] {
 /* ---------- Responsive -------------------------------------------------- */
 
 @media (max-width: 980px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .glance {
-    max-width: 620px;
-  }
-
   .install-grid {
     grid-template-columns: 1fr;
   }
@@ -1272,7 +1142,7 @@ section[id] {
   }
 
   .hero {
-    padding: 48px 0 46px;
+    padding: 30px 0 38px;
   }
 
   .section {
@@ -1325,14 +1195,6 @@ section[id] {
 
   .ctrl {
     flex: 1;
-  }
-
-  .glance {
-    padding: 20px 18px 6px;
-  }
-
-  .glance dl > div {
-    grid-template-columns: 70px 1fr;
   }
 
   .install-card {
