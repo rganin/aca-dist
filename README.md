@@ -81,6 +81,18 @@ curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c
 - **MCP & workspace polish** — paginated tool lists, provider-native deferred tools, client
   instruction imports, approval-gated outside imports, path autocomplete, and sandboxed
   built-in git/hands execution.
+- **More providers and models** — native Anthropic Messages and Gemini GenerateContent
+  drivers alongside OpenAI-compatible endpoints, with cache usage and structured output
+  support.
+- **Long-running work that survives restarts** — a dedicated job supervisor adopts detached
+  jobs after daemon restarts with their real exit codes, and HTN plans can include `exec`
+  tasks that park on a background job and resume when it completes.
+- **More CLI and safety controls** — `--resume`, `--mode`, read-only `--attach`, and
+  `--json-schema`; loopback TCP bearer auth, idle shutdown, mode network host allowlists,
+  and explicit SSH host-key pinning.
+- **Better evals and retrieval** — live model-as-judge scoring, HTN `plan_shape`
+  assertions, a CI live external-MCP benchmark, opt-in LLM memory condensation, and broader
+  tree-sitter repo-map coverage.
 
 ## Releases
 
