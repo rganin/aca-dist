@@ -1,47 +1,77 @@
-# aca-dist
+# ACA
 
-Public binary releases for **ACA** (`aca` client + `acad` daemon) on macOS.
-The source code lives in a separate private repository.
+**ACA** is an AI coding agent that lives in your terminal. A persistent background daemon
+(`acad`) keeps sessions, tools, and long-running jobs alive, while the `aca` client gives
+you a fast TUI, a scriptable CLI, and JSON output.
 
-**Website:** https://rganin.github.io/aca-dist/ — the evidence ledger, optional HTN research mode, and the rest of the machine.
+**Website:** https://rganin.github.io/aca-dist/
+
+## Features
+
+- **Flexible agent modes** — Start with a fast chat loop that cites the evidence behind
+  every answer, or turn on task-network planning for deep research and large changes.
+  See [Agent modes](#agent-modes) below.
+- **Bring your own models** — Works with OpenAI-compatible APIs, Anthropic Claude, Google
+  Gemini, GitHub Copilot, OpenCode, and local LM Studio. Switch provider, model, or
+  reasoning level mid-session; prompt caching lowers the cost of repeated context.
+- **Real coding tools, safely** — Read, search, edit, inspect Git, and run shell commands
+  with exact diffs, read-before-edit, a repository map, `AGENTS.md` instructions, hooks,
+  and LSP diagnostics. Sandboxed execution, approvals, permission modes, network
+  allowlists, and SSH host-key pinning keep risky actions under control.
+- **Long-running work that survives** — Background jobs report live progress and logs.
+  Detached jobs survive daemon restarts with their real exit codes, and planned tasks can
+  wait on a job and resume when it finishes.
+- **Never lose work** — Persistent sessions, per-turn checkpoints, `/rewind`, crash
+  recovery, resume/fork/rename, and read-only attach from another terminal.
+- **Time Machine** — Branch any session at any event, change one input (model, prompt, or
+  tool result), inspect the diff, promote a clean overlay back to your workspace, or
+  export it as a replayable regression test.
+- **Extensible and scriptable** — Connect MCP servers over stdio, HTTP, or SSE; add
+  project skills, slash commands, and subagents; enable local memory and self-improving
+  learned skills. `aca run` supports text, JSON, and streaming JSON output with
+  `--resume`, `--mode`, `--attach`, and `--json-schema`.
+- **A terminal UI built for work** — File browser, jobs and context panes, built-in and
+  hot-reloading custom themes, inline questions and approvals, and desktop notifications
+  when a prompt needs you.
 
 ## Agent modes
 
-- **React + evidence ledger (default)** — a fast ReAct tool loop. Every tool result gets a
-  stable `E#` ID and a place in an append-only evidence ledger, with a bounded view in
-  context so answers can cite the exact receipt.
+- **React + evidence ledger (default)** — a fast tool loop where every tool result gets a
+  stable reference in an append-only evidence ledger, so answers can cite their receipts.
 - **HTN task network (opt-in)** — enable with `"context": { "htn": true }` in
-  `~/.config/aca/config.jsonc`. Suited to deep research, multi-source investigations,
-  root-cause analysis, and other evidence-heavy tasks where explicit planning, verification,
-  and synthesis are worth the extra calls.
-- Set `"ledger": false` for plain React. Fresh sessions can also switch modes from the
-  **F12 Session modes** dialog.
+  `~/.config/aca/config.jsonc`. Adds explicit planning, verification, and synthesis for
+  deep research, multi-source investigation, root-cause analysis, and large refactors.
+- **Session modes** — opt-in Investigate / Plan / Build transitions via
+  `/mode [investigate|plan|build]` or the **F12 Session modes** dialog; entering Build
+  always asks for approval.
+- Set `"ledger": false` for plain React.
 
 ## Install or update
+
+macOS binaries are published for Apple Silicon and Intel Macs.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash
 ```
 
-The same command installs and updates. It downloads the latest release,
-verifies `SHA256SUMS`, installs `aca` and `acad` into `~/.aca/bin`, adds that
-directory to your shell `PATH`, and stops any running `acad` so the next client
-starts the new daemon.
+The same command installs and updates. It downloads the latest release, verifies
+`SHA256SUMS`, installs `aca` and `acad` into `~/.aca/bin`, adds that directory to your
+shell `PATH`, and stops any running `acad` so the next client starts the new daemon.
 
-Once installed, update from the client itself:
+Once installed, update or pin a version from the client itself:
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.1.0  # pin a specific version
+aca upgrade --version 0.2.6  # pin a specific version
 ```
 
-Pin a specific version:
+Or pin a version with the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.1.0
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.6
 ```
 
-Options:
+Installer options:
 
 ```bash
 curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin   # custom install dir
@@ -58,42 +88,6 @@ Raw gist command:
 curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee/raw/install.sh | bash
 ```
 
-## Highlights
-
-- **Prompt caching & context efficiency** — cache-shaped context prefixes, provider cache
-  keys/breakpoints, cached-token reporting, and optional cost-aware scheduling.
-- **Investigate / Plan / Build modes** — opt-in session modes with permission clamping and
-  approval-gated Build entry.
-- **Checkpoints, rewind & crash recovery** — per-turn content-addressed workspace and
-  conversation snapshots with `/rewind [id|last] [code|chat|both]`.
-- **Hooks & LSP diagnostics** — sandboxed project lifecycle hooks and post-edit diagnostics
-  pushed into context.
-- **Repo map, episodic memory & automations** — budgeted repository symbol map, local memory
-  recall with optional embeddings, and background job CPU/RSS sampling.
-- **Self-developing skills** — idle-pass learning over episodic memory with a versioned
-  ledger, distinctness checks, and `/skills` review (`activate`/`defer`/`retire`/`merge`).
-- **Incremental task memoization** — content-addressed HTN/planner/read-only tool reuse with
-  per-input invalidation and explicit side-effect opt-in.
-- **Counterfactual replay (Time Machine)** — branch any session at an event `Seq` with one
-  override, diff the result, scrub the timeline, promote a conflict-checked overlay, and
-  export an eval regression fixture.
-- **Multi-client attach** — read-only attachments and optional single-controller sessions.
-- **MCP & workspace polish** — paginated tool lists, provider-native deferred tools, client
-  instruction imports, approval-gated outside imports, path autocomplete, and sandboxed
-  built-in git/hands execution.
-- **More providers and models** — native Anthropic Messages and Gemini GenerateContent
-  drivers alongside OpenAI-compatible endpoints, with cache usage and structured output
-  support.
-- **Long-running work that survives restarts** — a dedicated job supervisor adopts detached
-  jobs after daemon restarts with their real exit codes, and HTN plans can include `exec`
-  tasks that park on a background job and resume when it completes.
-- **More CLI and safety controls** — `--resume`, `--mode`, read-only `--attach`, and
-  `--json-schema`; loopback TCP bearer auth, idle shutdown, mode network host allowlists,
-  and explicit SSH host-key pinning.
-- **Better evals and retrieval** — live model-as-judge scoring, HTN `plan_shape`
-  assertions, a CI live external-MCP benchmark, opt-in LLM memory condensation, and broader
-  tree-sitter repo-map coverage.
-
 ## Releases
 
 Each release publishes:
@@ -103,5 +97,4 @@ Each release publishes:
 - `SHA256SUMS` — checksums for both archives
 - `VERSION` — release version
 
-After installing, run `aca`. Restart any already-open `aca` client after an
-update.
+After installing, run `aca`. Restart any already-open `aca` client after an update.
