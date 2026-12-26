@@ -95,13 +95,13 @@ Update or pin a version from the client itself:
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.2.7  # pin a specific version
+aca upgrade --version 0.2.8  # pin a specific version
 ```
 
 Or pin a version with the installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.7
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.8
 ```
 
 Installer options:
