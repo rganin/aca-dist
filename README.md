@@ -6,6 +6,47 @@ ACA is a persistent terminal coding agent that can plan work as a replayable tas
 
 ACA is a local background daemon (`acad`) plus a thin terminal client (`aca`). Sessions, tools, and long-running jobs live in the daemon, so closing the client does not stop the work.
 
+**30-second demo:** [watch ACA fix a test, review the diff, and run background tests](https://rganin.github.io/aca-dist/#demo)
+
+## Install
+
+**macOS · Apple Silicon + Intel.** One command installs or updates `aca` and `acad`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash
+```
+
+The installer downloads the latest release, verifies `SHA256SUMS`, installs `aca` and `acad` into `~/.aca/bin`, adds that directory to your shell `PATH`, and stops any running `acad` so the next client starts the new daemon. Run `aca` inside a project directory to start.
+
+**Update from the client** (or pin a release):
+
+```bash
+aca upgrade                  # latest release
+aca upgrade --version 0.2.9  # pin a specific version
+```
+
+**Pin a version with the installer:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.9
+```
+
+**Installer options:**
+
+```bash
+curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin   # custom install dir
+curl -fsSL ... | bash -s -- --no-modify-path         # don't edit shell profile
+curl -fsSL ... | bash -s -- --help
+```
+
+Gist mirror of the installer: https://gist.github.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee
+
+Raw gist command:
+
+```bash
+curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee/raw/install.sh | bash
+```
+
 ## Major features
 
 ### Agent loop
@@ -80,45 +121,6 @@ ACA is a local background daemon (`acad`) plus a thin terminal client (`aca`). S
 - **Event-sourced and replayable** — Every session is an append-only JSONL log with schema versioning and pure upcasters. Replay rebuilds the task network, evidence ledger, and folded history exactly; deterministic replay records nondeterministic provider/tool I/O and re-applies it. Rotated JSONL segments and a session cap keep long-lived state manageable, and old logs stay loadable across schema versions.
 - **Evals, observability, and diagnostics** — Scripted and live trajectory evals, plan-shape assertions, model-judge sampling, and CI gates ship with structured logs, trace IDs, and metrics. `aca doctor` reports config, providers, tools, sandbox runtime reasons, hooks, LSP, and MCP health; errors appear as inline TUI cards and JSON events in headless runs. Secret scanning/redaction applies to logs, artifacts, memories, and learned skills.
 - **Platform, install, and remote** — Runs on macOS and Linux. Public macOS releases ship Apple Silicon and Intel binaries; the installer verifies `SHA256SUMS`, installs `aca` + `acad` into one directory, adds it to PATH, and stops a running daemon. `aca upgrade` updates or pins versions. Remote deployment supports a macOS client with a Linux daemon over SSH (musl builds, atomic releases, systemd service, health check, rollback, strict host-key/known-hosts pinning). Multi-root workspaces and `@`/`@@` path namespaces work across local and remote targets.
-
-## Install or update
-
-macOS binaries are published for Apple Silicon and Intel Macs.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash
-```
-
-The same command installs and updates. It downloads the latest release, verifies `SHA256SUMS`, installs `aca` and `acad` into `~/.aca/bin`, adds that directory to your shell `PATH`, and stops any running `acad` so the next client starts the new daemon.
-
-Update or pin a version from the client itself:
-
-```bash
-aca upgrade                  # latest release
-aca upgrade --version 0.2.8  # pin a specific version
-```
-
-Or pin a version with the installer:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.8
-```
-
-Installer options:
-
-```bash
-curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin   # custom install dir
-curl -fsSL ... | bash -s -- --no-modify-path         # don't edit shell profile
-curl -fsSL ... | bash -s -- --help
-```
-
-Gist mirror of the installer: https://gist.github.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee
-
-Raw gist command:
-
-```bash
-curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c897ee/raw/install.sh | bash
-```
 
 ## Releases
 

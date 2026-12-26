@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACA — Another Coding Agent</title>
-  <meta name="description" content="ACA is a persistent terminal coding agent that can plan work as a replayable task network, cites its answers in an evidence ledger, and keeps long jobs running until they finish.">
+  <meta name="description" content="ACA is a persistent terminal coding agent with a 30-second demo: session modes, reviewable diffs, background test jobs, an evidence ledger, and built-in file preview.">
   <meta name="theme-color" content="#faf9f6">
   <meta property="og:title" content="ACA — Another Coding Agent">
-  <meta property="og:description" content="A persistent terminal coding agent with a replayable task network, an evidence ledger, and long-running work that survives checkpoints.">
+  <meta property="og:description" content="Watch a real 30-second coding run: review the diff, run tests in the background, cite the result. A persistent terminal coding agent with an evidence ledger.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rganin.github.io/aca-dist/">
   <link rel="canonical" href="https://rganin.github.io/aca-dist/">
@@ -25,6 +25,7 @@
         <span class="brand-sub">Another Coding Agent</span>
       </a>
       <nav class="nav" aria-label="Main">
+        <a href="#demo">Demo</a>
         <a href="#features">Features</a>
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
@@ -50,17 +51,25 @@
           </p>
 
           <div class="install-block">
-            <button class="install-bar" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
-              <span class="install-prompt" aria-hidden="true">$</span>
-              <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
-              <span class="copy-label">Copy</span>
-            </button>
+            <div class="install-panel">
+              <div class="install-head">
+                <span class="install-heading">Install</span>
+                <span class="install-meta">macOS · Apple Silicon &amp; Intel</span>
+                <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <div class="install-command">
+                <span class="install-prompt" aria-hidden="true">$</span>
+                <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+              </div>
+            </div>
             <p class="hero-note">Installs <code>aca</code> + <code>acad</code> to <code>~/.aca/bin</code>. Update later with <code>aca upgrade</code>.</p>
           </div>
 
           <p class="hero-links">
-            <a class="button-link" href="#features">Browse all features</a>
-            <a class="button-link secondary" href="#htn">See how it works</a>
+            <a class="button-link" href="#demo">Watch the 30-second demo</a>
+            <a class="button-link secondary" href="#features">Browse all features</a>
           </p>
         </div>
 
@@ -89,6 +98,53 @@
             </div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- Demo                                                             -->
+    <!-- ================================================================ -->
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <header class="section-heading">
+          <p class="eyebrow">Demo · 30-second loop · real Qwen 4 session</p>
+          <h2>Watch ACA fix a failing test, with receipts</h2>
+          <p class="lede">A real session against a small Rust project, replayed through ACA’s live TUI renderer: choose session modes, send one prompt, review the proposed diff, run <code>cargo test</code> in the background, then read the cited answer and inspect the fixed file.</p>
+        </header>
+
+        <figure class="demo-figure">
+          <a class="demo-frame" href="assets/slugline-hero.svg" target="_blank" rel="noopener" aria-label="Open the full-size ACA demo animation">
+            <img src="assets/slugline-hero.svg" width="1272" height="880" decoding="async" alt="30-second animated ACA demo: launch in read-only mode, switch permissions to ask, send a bug-fix prompt to Qwen 4, review the proposed diff, run cargo test as a background job, read the cited answer, and preview the fixed Rust file in the built-in file browser.">
+          </a>
+          <figcaption>
+            <ol class="demo-beats">
+              <li>
+                <strong>Session modes</strong>
+                <span>Start read-only, switch to ask, keep the React loop and evidence ledger.</span>
+              </li>
+              <li>
+                <strong>Review before write</strong>
+                <span>The proposed diff opens for approval before the edit lands.</span>
+              </li>
+              <li>
+                <strong>Background job</strong>
+                <span><code>cargo test</code> runs in the side panel while the answer streams.</span>
+              </li>
+              <li>
+                <strong>Cited result</strong>
+                <span>The answer cites the fresh test evidence <code>[E6]</code>.</span>
+              </li>
+              <li>
+                <strong>Inspect the fix</strong>
+                <span>The built-in file browser previews the fixed source with syntax highlighting.</span>
+              </li>
+            </ol>
+            <p class="demo-open">
+              <a href="assets/slugline-hero.svg" target="_blank" rel="noopener">Open full-size demo <span aria-hidden="true">↗</span></a>
+              <span class="demo-meta">30 s loop · 1272 × 880 · silent animation</span>
+            </p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -1282,27 +1338,36 @@
       <div class="wrap">
         <header class="section-heading">
           <p class="eyebrow">Install</p>
-          <h2>Put it to work</h2>
-          <p class="lede">macOS binaries are published for Apple Silicon and Intel Macs. The same command installs and updates.</p>
+          <h2>Install ACA</h2>
+          <p class="lede">One command installs or updates <code>aca</code> and <code>acad</code> on macOS, for Apple Silicon and Intel Macs. The installer verifies <code>SHA256SUMS</code>, adds <code>~/.aca/bin</code> to your PATH, and stops any running <code>acad</code>.</p>
         </header>
+
+        <div class="install-panel install-panel-wide">
+          <div class="install-head">
+            <span class="install-heading">Install</span>
+            <span class="install-meta">macOS · Apple Silicon &amp; Intel · installs or updates the latest release</span>
+            <button class="copy-btn" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <div class="install-command">
+            <span class="install-prompt" aria-hidden="true">$</span>
+            <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
+          </div>
+        </div>
 
         <div class="install-grid">
           <div class="install-card">
-            <h3>Install or update</h3>
-            <button class="install-bar" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash" aria-label="Copy install command">
-              <span class="install-prompt" aria-hidden="true">$</span>
-              <code>curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash</code>
-              <span class="copy-label">Copy</span>
-            </button>
-            <p>The installer downloads the latest release, verifies <code>SHA256SUMS</code>, installs <code>aca</code> and <code>acad</code> into <code>~/.aca/bin</code>, adds that directory to your PATH, and stops any running <code>acad</code> so the next client starts the new daemon.</p>
+            <h3>What the installer does</h3>
+            <p>It downloads the latest release, verifies <code>SHA256SUMS</code>, installs <code>aca</code> and <code>acad</code> into <code>~/.aca/bin</code>, adds that directory to your PATH, and stops any running <code>acad</code> so the next client starts the new daemon.</p>
             <p>After installing, run <code>aca</code> inside your project directory. Restart any already-open <code>aca</code> client after an update.</p>
           </div>
 
           <div class="install-card">
             <h3>Pin a version or customize</h3>
             <pre><code>aca upgrade                  # latest release
-aca upgrade --version 0.2.8  # pin a specific version</code></pre>
-            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.8
+aca upgrade --version 0.2.9  # pin a specific version</code></pre>
+            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.9
 curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin
 curl -fsSL ... | bash -s -- --no-modify-path
 curl -fsSL ... | bash -s -- --help</code></pre>
@@ -1326,6 +1391,7 @@ curl -fsSL ... | bash -s -- --help</code></pre>
         <span><strong>ACA</strong> — Another Coding Agent</span>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="#demo">Demo</a>
         <a href="#features">Features</a>
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
