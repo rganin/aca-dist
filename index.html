@@ -29,7 +29,7 @@
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
         <a href="#skills">Skills</a>
-        <a href="#selective-context">Selective context</a>
+        <a href="#selective-context">Selective Context</a>
         <a href="#install">Install</a>
         <a class="nav-ext" href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -157,7 +157,7 @@
         <header class="section-heading">
           <p class="eyebrow">Features</p>
           <h2>Major features</h2>
-          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN-style task planning, self-improving skills, and selective-context research each have a detailed animated diagram below.</p>
+          <p class="lede">Grouped by area, from the core agent loop to the interface. The evidence ledger, HTN-style task planning, self-improving skills, and Selective Context each have a detailed animated diagram below.</p>
         </header>
 
         <section class="feature-group" aria-labelledby="fg-loop">
@@ -261,9 +261,9 @@
             </li>
 
             <li class="feature-item">
-              <h4>Selective context <span class="tag research">Research only</span></h4>
-              <p>An investigation into relevance-gated context selection: score small blocks cheaply, keep a pinned spine plus recent window plus top-k tail, and preserve prompt-cache prefixes. I4 live A/B is on hold and I5 journaling is blocked; the default assembler is unchanged.</p>
-              <p class="feature-link"><a href="#selective-context">Open the selective-context diagram ↓</a></p>
+              <h4>Selective Context <span class="tag research">Experimental</span></h4>
+              <p>Relevance-gated context selection: index small evictable blocks, score them cheaply against the current task, and assemble a cache-safe prompt with a pinned spine, recent window, and top-k tail while preserving prompt-cache prefixes. Pinned and permission-bearing segments are never candidates, dropped blocks stay addressable, and selection is journaled for replay.</p>
+              <p class="feature-link"><a href="#selective-context">Open the Selective Context diagram ↓</a></p>
             </li>
           </ul>
         </section>
@@ -1102,27 +1102,22 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- Diagram 04 — Selective context                                   -->
+    <!-- Diagram 04 — Selective Context                                   -->
     <!-- ================================================================ -->
     <section class="section diagram-section" id="selective-context">
       <div class="wrap">
         <header class="section-heading">
-          <p class="eyebrow">Diagram 04 · research only · not shipped</p>
-          <h2>How the selective-context experiment works</h2>
-          <p class="lede">Sparse attention in the model itself is out of reach for a harness that calls hosted APIs. ACA's Phase 12 investigation tested the layer it can control: relevance-gated selection of small context blocks with a cache-safe prompt layout. The experiment was measured and closed as a no-go for now — the diagram shows the proposed design and the gate it did not clear.</p>
+          <p class="eyebrow">Diagram 04</p>
+          <h2>How Selective Context works</h2>
+          <p class="lede">Selective Context chooses only the context blocks that matter for the current task. Evictable segments — tool results, repo-map tags, history, memory — are indexed as small blocks, scored cheaply with max-pooled relevance, and assembled into a cache-safe prompt: a pinned spine first, then a recent window, then the top-k tail. Pinned and permission-bearing segments are never candidates, dropped blocks stay addressable, and the cacheable prefix is never reordered.</p>
         </header>
 
-        <div class="callout warn">
-          <strong>Status: research only — not a feature you can turn on.</strong>
-          The default assembler is unchanged. I4 live A/B is on hold and I5 journaling is blocked under the re-open conditions in <code>docs/selective-context.md</code> §6.8 (≥0.90 oracle recall at ≤50% token budget, a powered document study, and per-request cache-hit telemetry).
-        </div>
-
-        <figure class="schematic" data-schematic data-duration="5000" aria-label="Selective context experiment animated diagram">
+        <figure class="schematic" data-schematic data-duration="5000" aria-label="Selective Context animated diagram">
           <div class="schematic-bar">
             <div class="schematic-title">
               <span class="dot-amber" aria-hidden="true"></span>
-              <span>Selective context research schematic</span>
-              <span class="schematic-sub">proposed design + measured outcome</span>
+              <span>Selective Context schematic</span>
+              <span class="schematic-sub">relevance-gated, cache-safe context selection</span>
             </div>
             <div class="schematic-controls" aria-label="Diagram controls">
               <button type="button" class="ctrl" data-schematic-prev aria-label="Previous step">← Prev</button>
@@ -1133,10 +1128,10 @@
 
           <p class="scroll-hint">Scroll the diagram sideways to see all of it.</p>
 
-          <div class="schematic-scroll" tabindex="0" aria-label="Selective context schematic, horizontally scrollable on small screens">
+          <div class="schematic-scroll" tabindex="0" aria-label="Selective Context schematic, horizontally scrollable on small screens">
             <svg class="schematic-svg" viewBox="0 0 1200 780" role="img" aria-labelledby="selective-context-title selective-context-desc">
-              <title id="selective-context-title">Selective context research design and results</title>
-              <desc id="selective-context-desc">Layer 0 sparse kernels inside the model are unreachable through hosted APIs. The Layer 1 harness experiment indexes evictable blocks while keeping a pinned spine, scores blocks cheaply with max-pooled multi-feature relevance, then assembles a cache-safe prompt with pinned spine, recent window, and top-k tail. The measured oracle recall tops out around 0.85 versus a 0.90 gate, so I4 live A/B is on hold, I5 journaling is blocked, and the feature is not shipped.</desc>
+              <title id="selective-context-title">Selective Context design</title>
+              <desc id="selective-context-desc">Selective Context indexes evictable blocks while keeping a pinned spine, scores blocks cheaply with max-pooled multi-feature relevance, then assembles a cache-safe prompt with pinned spine, recent window, and top-k tail. Pinned and permission-bearing segments are never candidates, and selection is journaled for replay.</desc>
               <defs>
                 <marker id="selective-context-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                   <path d="M0 0 L10 5 L0 10 Z" fill="#9aa7b4"/>
@@ -1148,11 +1143,11 @@
               <!-- L0 / L1 strip -->
               <g class="s-node" data-steps="0">
                 <rect x="32" y="22" width="556" height="46" rx="10" class="s-shape"/>
-                <text x="310" y="50" class="s-body" text-anchor="middle"><tspan class="s-title">L0 · in-model kernels</tspan> — unreachable through hosted APIs</text>
+                <text x="310" y="50" class="s-body" text-anchor="middle"><tspan class="s-title">L0 · in-model sparse attention</tspan> — provider-side, out of reach</text>
               </g>
               <g class="s-node" data-steps="0">
                 <rect x="612" y="22" width="556" height="46" rx="10" class="s-shape"/>
-                <text x="890" y="50" class="s-body" text-anchor="middle"><tspan class="s-title">L1 · context-level selection</tspan> — the harness experiment</text>
+                <text x="890" y="50" class="s-body" text-anchor="middle"><tspan class="s-title">L1 · Selective Context</tspan> — harness-side block selection</text>
               </g>
 
               <!-- Candidate panel -->
@@ -1221,7 +1216,7 @@
                 <rect x="474" y="412" width="27" height="12" rx="4" fill="#e2e8f0"/>
                 <text x="678" y="424" class="s-small" text-anchor="end">0.21</text>
 
-                <text x="350" y="448" class="s-small">pure · CPU-only · cached; lookahead prefetch proposed</text>
+                <text x="350" y="448" class="s-small">pure · CPU-only · cached · lookahead prefetch</text>
               </g>
 
               <path class="s-flow" data-steps="2,3" data-flow d="M 698 276 L 722 276"/>
@@ -1230,7 +1225,7 @@
               <g class="s-node" data-steps="3">
                 <rect x="726" y="92" width="442" height="368" rx="14" class="s-shape"/>
                 <text x="746" y="122" class="s-title">Cache-safe prompt assembly</text>
-                <text x="746" y="142" class="s-small">proposed selector · default off</text>
+                <text x="746" y="142" class="s-small">pinned spine · recent window · top-k tail</text>
 
                 <rect x="746" y="156" width="402" height="62" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
                 <text x="760" y="177" class="s-small blue-text">STABLE PREFIX · NEVER REORDERED</text>
@@ -1240,7 +1235,7 @@
                 <text x="760" y="254" class="s-body teal-text">recent window · newest turns (volatile tail)</text>
 
                 <rect x="746" y="280" width="402" height="88" rx="9" fill="#f0fdf4" stroke="#86efac"/>
-                <text x="760" y="301" class="s-small green-text">TOP-K BLOCKS · selected at 50% token budget</text>
+                <text x="760" y="301" class="s-small green-text">TOP-K BLOCKS · selected under the token budget</text>
                 <rect x="760" y="314" width="118" height="26" rx="6" fill="#ffffff" stroke="#9bd8b3"/>
                 <text x="819" y="332" class="s-body green-text" text-anchor="middle">tool result E2 ✓</text>
                 <rect x="886" y="314" width="118" height="26" rx="6" fill="#ffffff" stroke="#9bd8b3"/>
@@ -1251,81 +1246,65 @@
                 <text x="760" y="396" class="s-small">dropped: memory note · old artifact</text>
                 <text x="760" y="413" class="s-small">still addressable via artifact.read; misses counted</text>
 
-                <text x="746" y="444" class="s-small">proposed I5: journal ContextSelected for exact replay</text>
+                <text x="746" y="444" class="s-small">journaled: ContextSelected for exact replay</text>
               </g>
 
-              <!-- Bottom results -->
+              <!-- Guardrails / invariants -->
               <g class="s-node" data-steps="4,5">
                 <rect x="32" y="480" width="1136" height="270" rx="14" class="s-shape"/>
-                <text x="54" y="512" class="s-title">What the experiments found · docs/selective-context.md §6.8</text>
-                <rect x="1008" y="490" width="140" height="28" rx="7" fill="#fff7ed" stroke="#f3cf9d"/>
-                <text x="1078" y="509" class="s-small amber-text" text-anchor="middle">NOT SHIPPED</text>
+                <text x="54" y="512" class="s-title">Selective Context · design guarantees</text>
+                <rect x="1008" y="490" width="140" height="28" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+                <text x="1078" y="509" class="s-small green-text" text-anchor="middle">CACHE-SAFE</text>
 
-                <text x="54" y="544" class="s-small">Offline oracle recall @ 50% token budget</text>
-                <text x="54" y="572" class="s-body">priority packing</text>
-                <rect x="236" y="559" width="300" height="16" rx="5" fill="#eef2f6"/>
-                <rect x="236" y="559" width="87" height="16" rx="5" fill="#cbd5e1"/>
-                <text x="548" y="573" class="s-small">0.29</text>
+                <text x="54" y="546" class="s-small">Only evictable segments enter the candidate pool.</text>
+                <text x="54" y="574" class="s-small">System, goal, tool selection, approvals, denials, and permissions stay pinned.</text>
+                <text x="54" y="602" class="s-small">Blocks are small: a symbol, a 40-line window, or one tool result.</text>
+                <text x="54" y="630" class="s-small">Max-pooled relevance scoring keeps a block on its strongest passage.</text>
+                <text x="54" y="658" class="s-small">Top-k lands in the volatile tail; the cacheable spine never moves.</text>
+                <text x="54" y="686" class="s-small">Dropped blocks stay addressable; misses are counted and fetched on demand.</text>
+                <text x="54" y="714" class="s-small">ContextSelected journals the selection for exact replay.</text>
 
-                <text x="54" y="604" class="s-body">bm25</text>
-                <rect x="236" y="591" width="300" height="16" rx="5" fill="#eef2f6"/>
-                <rect x="236" y="591" width="234" height="16" rx="5" fill="#93c5fd"/>
-                <text x="548" y="605" class="s-small">0.78</text>
+                <rect x="660" y="540" width="488" height="56" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="676" y="562" class="s-title blue-text">Pinned context is never dropped</text>
+                <text x="676" y="582" class="s-small">system · goal · tool selection · approvals · denials</text>
 
-                <text x="54" y="636" class="s-body">max_pooled_recent</text>
-                <rect x="236" y="623" width="300" height="16" rx="5" fill="#eef2f6"/>
-                <rect x="236" y="623" width="255" height="16" rx="5" fill="#2563eb"/>
-                <text x="548" y="637" class="s-body blue-text">0.85</text>
+                <rect x="660" y="606" width="488" height="56" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+                <text x="676" y="628" class="s-title teal-text">Stable prefix, volatile tail</text>
+                <text x="676" y="648" class="s-small">top-k and recent blocks land only in the volatile tail</text>
 
-                <line x1="506" y1="550" x2="506" y2="650" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <text x="514" y="552" class="s-small red-text">gate 0.90</text>
-
-                <text x="54" y="678" class="s-small">Best selector tops out at 0.85 (95% CI 0.63–0.92) — below the 0.90 bar.</text>
-                <text x="54" y="702" class="s-small">I3: cache-safe prefix held; 0 same-tools prefix divergences across 289 requests.</text>
-                <text x="54" y="726" class="s-small">L0 (I6): Qwen4 already has sparse attention; owning kernels does not pay back.</text>
-
-                <!-- Right: outcome cards -->
-                <rect x="660" y="540" width="488" height="56" rx="9" fill="#fdeeee" stroke="#f0b4b4"/>
-                <text x="676" y="562" class="s-title red-text">I4 live A/B — NO-GO (hold)</text>
-                <text x="676" y="582" class="s-small">20-example study sat on the −5pp accuracy boundary; underpowered.</text>
-
-                <rect x="660" y="606" width="488" height="56" rx="9" fill="#fff7ed" stroke="#f3cf9d"/>
-                <text x="676" y="628" class="s-title amber-text">I5 journaling — BLOCKED</text>
-                <text x="676" y="648" class="s-small">context.selective is not implemented; default assembler unchanged.</text>
-
-                <rect x="660" y="672" width="488" height="56" rx="9" fill="#f7f9fb" stroke="#dfe5ec"/>
-                <text x="676" y="694" class="s-title">I7 decision — keep as research</text>
-                <text x="676" y="714" class="s-small">Re-open only at ≥0.90 recall + powered A/B + cache telemetry.</text>
+                <rect x="660" y="672" width="488" height="56" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+                <text x="676" y="694" class="s-title green-text">Replay-identical selection</text>
+                <text x="676" y="714" class="s-small">ContextSelected records blocks, scores, and cache-prefix hash</text>
               </g>
             </svg>
           </div>
 
-          <div class="schematic-steps" role="group" aria-label="Selective context steps">
-            <button type="button" class="s-step is-active" data-schematic-step="0" aria-current="step" data-title="Separate two layers" data-caption="L0 (sparse kernels inside the model) is unreachable through hosted APIs, and I6 found owning it does not pay back. L1 (harness-side block selection) is the testable idea, and it is research only.">
+          <div class="schematic-steps" role="group" aria-label="Selective Context steps">
+            <button type="button" class="s-step is-active" data-schematic-step="0" aria-current="step" data-title="Two layers" data-caption="Sparse attention inside the model runs on the provider; Selective Context works at the harness context layer by selecting the evictable blocks the assembler can see.">
               <span class="s-step-num">01</span><span class="s-step-label">Two layers</span>
             </button>
-            <button type="button" class="s-step" data-schematic-step="1" data-title="Index evictable blocks" data-caption="The candidate universe holds small evictable units: tool results, repo-map tags, history, memory. Pinned system, goal, tool-selection, approvals, and denials are never candidates.">
+            <button type="button" class="s-step" data-schematic-step="1" data-title="Index evictable blocks" data-caption="The candidate universe holds small evictable units: tool results, repo-map tags, history, memory, and artifact digests. Pinned system, goal, tool-selection, approvals, denials, and permission-bearing segments are never candidates.">
               <span class="s-step-num">02</span><span class="s-step-label">Blocks</span>
             </button>
-            <button type="button" class="s-step" data-schematic-step="2" data-title="Score blocks cheaply" data-caption="Pure CPU scorers combine lexical, embedding, graph-distance, and recency signals, taking the best passage per block instead of a mean. Lookahead prefetch for the next frontier task was proposed.">
+            <button type="button" class="s-step" data-schematic-step="2" data-title="Score blocks cheaply" data-caption="Pure CPU scorers combine lexical, embedding, graph-distance, and recency signals, taking the best passage per block instead of a mean. Lookahead prefetch for the next frontier task is part of the design.">
               <span class="s-step-num">03</span><span class="s-step-label">Score</span>
             </button>
-            <button type="button" class="s-step" data-schematic-step="3" data-title="Assemble a cache-safe prompt" data-caption="Keep the pinned spine as a stable prefix, add the recent window and top-k tail, and drop the rest while keeping it addressable. The I3 prototype preserved the prefix; journaling selection (I5) remains proposed.">
+            <button type="button" class="s-step" data-schematic-step="3" data-title="Assemble a cache-safe prompt" data-caption="Keep the pinned spine as a stable prefix, add the recent window and the top-k tail in the volatile tail, and leave dropped blocks addressable. ContextSelected journals the selection for exact replay.">
               <span class="s-step-num">04</span><span class="s-step-label">Assemble</span>
             </button>
-            <button type="button" class="s-step" data-schematic-step="4" data-title="Measure against the gate" data-caption="Best oracle recall reaches about 0.85 across corpora, below the 0.90 gate (95% CI 0.63–0.92). The 20-example document study cut tokens about 50% and wall time about 44% but sat on the −5pp accuracy boundary.">
-              <span class="s-step-num">05</span><span class="s-step-label">Measure</span>
+            <button type="button" class="s-step" data-schematic-step="4" data-title="Guardrails" data-caption="Only evictable segments can be dropped. Top-k never reorders the cacheable spine, dropped blocks stay fetchable through artifact.read, and misses are counted.">
+              <span class="s-step-num">05</span><span class="s-step-label">Guardrails</span>
             </button>
-            <button type="button" class="s-step" data-schematic-step="5" data-title="Outcome: not shipped" data-caption="I4 live A/B is NO-GO (hold), I5 journaling is blocked, and the default assembler is unchanged. Re-open only under §6.8 conditions: ≥0.90 recall, a powered A/B, and per-request cache-hit telemetry.">
-              <span class="s-step-num">06</span><span class="s-step-label">Outcome</span>
+            <button type="button" class="s-step" data-schematic-step="5" data-title="Journal and replay" data-caption="ContextSelected records the chosen blocks, scores, and cache-prefix hash so replay rebuilds the exact prompt. The default assembler is unchanged for now.">
+              <span class="s-step-num">06</span><span class="s-step-label">Replay</span>
             </button>
           </div>
 
           <figcaption class="schematic-caption">
             <div class="s-progress" aria-hidden="true"><span data-schematic-progress></span></div>
             <p class="s-caption" data-schematic-caption aria-live="polite">
-              <strong data-caption-title>Separate two layers</strong>
-              <span data-caption-text>L0 (sparse kernels inside the model) is unreachable through hosted APIs, and I6 found owning it does not pay back. L1 (harness-side block selection) is the testable idea, and it is research only.</span>
+              <strong data-caption-title>Two layers</strong>
+              <span data-caption-text>Sparse attention inside the model runs on the provider; Selective Context works at the harness context layer by selecting the evictable blocks the assembler can see.</span>
             </p>
           </figcaption>
         </figure>
@@ -1388,8 +1367,8 @@
           <div class="install-card">
             <h3>Pin a version or customize</h3>
             <pre><code>aca upgrade                  # latest release
-aca upgrade --version 0.2.10  # pin a specific version</code></pre>
-            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.10
+aca upgrade --version 0.2.11  # pin a specific version</code></pre>
+            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.11
 curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin
 curl -fsSL ... | bash -s -- --no-modify-path
 curl -fsSL ... | bash -s -- --help</code></pre>
@@ -1417,7 +1396,7 @@ curl -fsSL ... | bash -s -- --help</code></pre>
         <a href="#ledger">Ledger</a>
         <a href="#htn">HTN</a>
         <a href="#skills">Skills</a>
-        <a href="#selective-context">Selective context</a>
+        <a href="#selective-context">Selective Context</a>
         <a href="#install">Install</a>
         <a href="https://github.com/rganin/aca-dist" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>

@@ -22,13 +22,13 @@ The installer downloads the latest release, verifies `SHA256SUMS`, installs `aca
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.2.10  # pin a specific version
+aca upgrade --version 0.2.11  # pin a specific version
 ```
 
 **Pin a version with the installer:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.10
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.11
 ```
 
 **Installer options:**
@@ -76,7 +76,7 @@ curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c
 - **Episodic memory** — Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; new prompts get bounded recall plus `memory.*` tools and a recall subagent. Thinking and attachments are never indexed.
 - **Incremental memoization** — HTN outcomes, planner results, and pure read-only tools are cached per workspace by content hash. Unchanged work replays with zero model or tool calls; editing a file invalidates only the tasks that consumed it. Side-effecting tools require explicit opt-in and a TTL; the workspace watcher marks affected entries stale.
 - **Self-improving skills** — An idle pass mines condensed transcripts for recurring intents, guidance, and working tool recipes, then runs a distinctness gate against shipped, user, and learned skills. Candidates move `draft → shadow → active`, are versioned, merged, deferred, or retired, and can never grant tools or permissions. [Diagram](https://rganin.github.io/aca-dist/#skills)
-- **Selective context (research only)** — An investigation into relevance-gated context selection: score small blocks cheaply, keep a pinned spine plus recent window plus top-k tail, and preserve cache prefixes. I4 live A/B is on hold and I5 journaling is blocked; the default assembler is unchanged. [Diagram](https://rganin.github.io/aca-dist/#selective-context)
+- **Selective Context (experimental)** — Relevance-gated context selection: index small evictable blocks, score them cheaply against the current task, and assemble a cache-safe prompt with a pinned spine, recent window, and top-k tail while preserving prompt-cache prefixes. Pinned and permission-bearing segments are never candidates, dropped blocks stay addressable, and selection is journaled for replay. [Diagram](https://rganin.github.io/aca-dist/#selective-context)
 
 ### Providers and models
 
