@@ -22,13 +22,13 @@ The installer downloads the latest release, verifies `SHA256SUMS`, installs `aca
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.2.11  # pin a specific version
+aca upgrade --version 0.2.12  # pin a specific version
 ```
 
 **Pin a version with the installer:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.11
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.12
 ```
 
 **Installer options:**
