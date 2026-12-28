@@ -22,13 +22,13 @@ The installer downloads the latest release, verifies `SHA256SUMS`, installs `aca
 
 ```bash
 aca upgrade                  # latest release
-aca upgrade --version 0.2.12  # pin a specific version
+aca upgrade --version 0.2.13  # pin a specific version
 ```
 
 **Pin a version with the installer:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.12
+curl -fsSL https://raw.githubusercontent.com/rganin/aca-dist/main/install.sh | bash -s -- --version 0.2.13
 ```
 
 **Installer options:**
@@ -92,7 +92,7 @@ curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c
 
 - **MCP** — Connect stdio, Streamable HTTP, or legacy HTTP/SSE servers with allow / ask / deny trust, a protected trust store, revocation, hot reload, sandboxed launch, and crash isolation. Global and per-project catalogs merge and dedupe by identity; health appears in the side panel; external schemas enter on demand via `tool.search` and `tool.load` as `mcp__<server>__<tool>`.
 - **Skills, commands, and subagents** — Extend from the project or user config:
-  - Skills: `.aca/skills/<name>/SKILL.md` (plus shipped skills like `aca-theme` and learned skills) load lazily by relevance and run via `/name` or auto-activation.
+  - Skills: `.aca/skills/<name>/SKILL.md` (plus shipped explicit-only workflows like `aca-theme` and learned skills) load lazily by relevance and run via `/name` or auto-activation; `aca-theme` only runs when invoked explicitly or from the `/theme` action row.
   - Commands: flat `.aca/commands/*.md` macros expand `$ARGUMENTS`/`$N`, appear in the slash palette and F1 help without shadowing built-ins, and can be queued mid-turn.
   - Subagents: `.aca/agents/*.md` define `^name` roles with isolated context, own budget/turn cap, scoped tools intersected with the parent, optional model override, and mode clamped so permissions cannot widen.
 - **Headless and scriptable**
@@ -111,7 +111,7 @@ curl -fsSL https://gist.githubusercontent.com/rganin/93e6f9a064ecfb9f5cdb804cd3c
   - Operations: multi-select with `Space` and Shift-range, `F5` copy, `F6` move, `F7` new directory, `F8` delete to system trash when available with overwrite/delete confirmation, atomic per-item partial-failure reporting, permission/readability detail line, auto-refresh when files change.
   - Deliberate limits: drag-and-drop, new-file, sorting controls, and trash browsing/restore are not included.
 - **Preview and built-in editor** — `F3` opens a full-screen preview with parsed/raw Markdown toggle, content find on `F7`, and binary/oversize labels. `F4` opens a raw syntax-highlighted editor with save on `F2`/`Ctrl+S`, cursor and word movement, selection, cut/copy/paste, bracketed paste, and a dirty-close prompt (save, discard, keep editing). Local files fall back to `$VISUAL`/`$EDITOR` for binary, non-UTF-8, or large files; on the `@@` side both preview and editor read and write through the daemon.
-- **Themes and appearance** — Built-ins are `default-dark`, `default-light`, `high-contrast`, and `mono`; `NO_COLOR`/`TERM=dumb` selects mono. User themes are JSONC files under `~/.config/aca/themes/` covering colors, styles, spacing, borders, symbols, and component sizes. Selection order: `--theme`, `ACA_THEME`, active-theme, legacy `theme.jsonc`, then environment default. `/theme` previews live, `/theme <name>`, `/theme list`, and `/theme reload` manage it; valid edits hot-reload. Ask the agent to create/tune a theme through the shipped `aca-theme` skill and validated `theme` tool; built-ins stay read-only.
+- **Themes and appearance** — Built-ins are `default-dark`, `default-light`, `high-contrast`, and `mono`; `NO_COLOR`/`TERM=dumb` selects mono. User themes are JSONC files under `~/.config/aca/themes/` covering colors, styles, spacing, borders, symbols, and component sizes. Selection order: `--theme`, `ACA_THEME`, active-theme, legacy `theme.jsonc`, then environment default. `/theme` previews live, `/theme <name>`, `/theme list`, and `/theme reload` manage it; valid edits hot-reload. The selector's **Create or edit a theme…** row opens a dedicated session with the explicit-only `aca-theme` skill (which never auto-activates in ordinary sessions) and validated `theme` tool; built-ins stay read-only.
 - **Dialogs, shortcuts, and attention** — Built-in slash commands: `/help`, `/new`, `/sessions`, `/fork`, `/rename`, `/cd`, `/providers`, `/models`, `/theme`, `/jobs`, `/files`, `/compact`, `/mode`, `/rewind`, `/timeline`, `/branch`, `/branch-diff`, `/promote`, `/export`, `/skills`, `/quit`, plus dynamic project commands and skills. `F1` opens help, `F12` opens session modes / welcome, `Ctrl+C` copies a selection or asks to exit, `Ctrl+R` refreshes the browser. When an approval or question needs input while the terminal is unfocused, ACA rings the bell and sends an OSC desktop notification (auto-detected; `ACA_BELL`, `ACA_NOTIFICATIONS`, `ACA_ATTENTION`, `ACA_NOTIFICATION_PROTOCOL` override).
 
 ### Control, replay, and platform
