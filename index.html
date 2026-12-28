@@ -196,7 +196,7 @@
 
             <li class="feature-item">
               <h4>Context economy</h4>
-              <p>Typed context segments are assembled under a per-provider token budget: pinned instructions and goal, bounded history, evidence, artifacts, repo map, memory recall, diagnostics, and lazily loaded skill bodies. Bulky payloads spill to the content-addressed artifact store with digests and stay fetchable through <code>artifact.read</code>; automatic compaction folds older work with a resume brief.</p>
+              <p>Typed context segments are assembled under a per-provider token budget: pinned instructions and goal, bounded history, evidence, artifacts, repo map, diagnostics, and lazily loaded skill bodies. Tool output stays verbatim until real input-budget pressure spills it to the content-addressed artifact store with a digest; it stays fetchable through <code>artifact.read</code>, and omitted evidence entries remain reachable through <code>evidence.read</code>. There is no implicit 4 KB live-spill or fixed 24k artifact-history cap; explicit <code>context.artifactHistoryTokens</code> can opt into folded-history pruning, and compaction summaries scale with the provider/runner window.</p>
             </li>
 
             <li class="feature-item">
@@ -226,7 +226,7 @@
 
             <li class="feature-item">
               <h4>Background jobs</h4>
-              <p>Long commands become durable jobs with live logs, progress parsing, CPU/RSS sampling, elapsed time, and wake-on-finish. Detached jobs use an out-of-daemon supervisor so they survive restarts with real exit codes and log digests; orphan cleanup and reattachment are handled. HTN <code>Exec</code> tasks park on a durable job and resume when it ends.</p>
+              <p>Long commands become durable jobs with live logs, progress parsing, CPU/RSS sampling, elapsed time, and wake-on-finish. Silence is advisory-only (never kills a job by itself); an explicit timeout, cancellation, or opt-in <code>jobs.maxBackgroundMs</code> runtime cap stops it. Detached jobs use an out-of-daemon supervisor so they survive restarts with real exit codes and log digests; orphan cleanup and reattachment are handled. HTN <code>Exec</code> tasks park on a durable job and resume when it ends.</p>
             </li>
 
             <li class="feature-item">
@@ -246,7 +246,7 @@
           <ul class="feature-list">
             <li class="feature-item">
               <h4>Episodic memory</h4>
-              <p>Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; new prompts get bounded recall plus <code>memory.*</code> tools and a recall subagent. Thinking and attachments are never indexed.</p>
+              <p>Completed turns are indexed locally in SQLite with local hash embeddings or an optional OpenAI-compatible embedding endpoint. Idle maintenance summarizes and re-embeds; automatic recall injection is opt-in (<code>memory.autoRecall: true</code>), and <code>memory.*</code> tools plus a recall subagent are available while enabled. Thinking and attachments are never indexed.</p>
             </li>
 
             <li class="feature-item">
@@ -284,7 +284,7 @@
 
             <li class="feature-item">
               <h4>Model &amp; reasoning controls</h4>
-              <p>Switch provider, model, and reasoning level (<code>auto</code>, <code>low</code>, <code>medium</code>, <code>high</code>) mid-session with <code>/providers</code> or <code>/models</code> without restarting. In the provider modal, <code>m</code> opens the model list and <code>r</code> cycles reasoning; Enter applies at the next turn boundary for a running session and becomes the default for new sessions. The status bar shows <code>provider/model · reasoning:level</code>; choices persist per session and in <code>defaults.json</code>. Catalogues refresh on open, context windows are discovered or probed, and unavailable providers stay visible with the reason.</p>
+              <p>Switch provider, model, and reasoning level (<code>auto</code>, <code>low</code>, <code>medium</code>, <code>high</code>) mid-session with <code>/providers</code> or <code>/models</code> without restarting. In the provider modal, <code>m</code> opens the model list and <code>r</code> cycles reasoning; Enter applies at the next turn boundary for a running session and becomes the default for new sessions. The status bar shows <code>provider/model · reasoning:level</code>; choices persist per session and in <code>defaults.json</code>. Catalogues refresh on open, context windows are discovered or probed (model names never cap the provider window; opt into narrowing with <code>context.workingTokens</code> or <code>context.modelProfiles</code>), and unavailable providers stay visible with the reason.</p>
             </li>
 
             <li class="feature-item">
@@ -331,7 +331,7 @@
               <p>A keyboard-first terminal workspace built for long sessions:</p>
               <ul class="feature-sublist">
                 <li><strong>Panes:</strong> Story (streamed chat, markdown, diffs, tool cards, foldable work groups), Plan (live HTN tree), Context (per-segment token usage and eviction), Tools, and Logs. A collapsible right side panel shows Jobs (spinners, elapsed time, progress, expandable output, cancel), Queued, and MCP sections with health counters; <code>Ctrl+O</code> or <code>/jobs</code> toggles it.</li>
-                <li><strong>Composer:</strong> live activity line, context gauge, model/reasoning status, function bar, F1 help, slash-command palette with ghost completion, <code>@</code>/<code>@@</code> path completion, <code>^name</code> subagent mentions, mid-turn queued messages, multi-line input, <code>Ctrl+G</code> external <code>$EDITOR</code>, bracketed paste, and paste of text/images/files.</li>
+                <li><strong>Composer:</strong> live activity line, always-visible context gauge (using <code>1M</code> wording for a 1M provider window), model/reasoning status, function bar, F1 help, slash-command palette with ghost completion, <code>@</code>/<code>@@</code> path completion, <code>^name</code> subagent mentions, mid-turn queued messages, multi-line input, <code>Ctrl+G</code> external <code>$EDITOR</code>, bracketed paste, and paste of text/images/files.</li>
                 <li><strong>Interaction &amp; performance:</strong> mouse click/scroll plus keyboard navigation, text selection with copy, copy fields for URLs/codes/values, cached and virtualized long-chat rendering (10k-item regression), inline error cards, reconnect banner with snapshot + replay resync.</li>
               </ul>
             </li>
@@ -1367,8 +1367,8 @@
           <div class="install-card">
             <h3>Pin a version or customize</h3>
             <pre><code>aca upgrade                  # latest release
-aca upgrade --version 0.2.13  # pin a specific version</code></pre>
-            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.13
+aca upgrade --version 0.2.14  # pin a specific version</code></pre>
+            <pre><code>curl -fsSL ... | bash -s -- --version 0.2.14
 curl -fsSL ... | bash -s -- --bin-dir ~/.local/bin
 curl -fsSL ... | bash -s -- --no-modify-path
 curl -fsSL ... | bash -s -- --help</code></pre>
